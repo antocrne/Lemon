@@ -10,6 +10,7 @@ struct RootView: View {
     @State private var optimize = OptimizeModel()
     @State private var analyze = AnalyzeModel()
     @State private var doctor = DoctorModel()
+    @State private var speed = SpeedTestModel()
 
     var body: some View {
         NavigationSplitView {
@@ -38,6 +39,7 @@ struct RootView: View {
         case .optimize: OptimizeView(model: optimize)
         case .analyze: AnalyzeView(model: analyze)
         case .status: StatusView()
+        case .speed: SpeedTestView(model: speed)
         case .doctor: DoctorView(model: doctor)
         }
     }
@@ -46,6 +48,7 @@ struct RootView: View {
         switch section {
         case .clean: clean.phase == .review ? Fmt.bytes(clean.totalFound) : nil
         case .status: Fmt.percent(monitor.cpu)
+        case .speed: speed.isRunning ? "…" : speed.last.map { Fmt.bitrate($0.download) }
         case .doctor: doctor.issues.isEmpty ? nil : "\(doctor.issues.count)"
         default: nil
         }
@@ -61,10 +64,10 @@ private struct SidebarRow: View {
         HStack(spacing: 10) {
             Image(systemName: section.symbol)
                 .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(isSelected ? .white : section.tint)
+                .foregroundStyle(section.tint.deep)
                 .frame(width: 24, height: 24)
                 .background(RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .fill(isSelected ? AnyShapeStyle(section.tint.gradient) : AnyShapeStyle(section.tint.opacity(0.15))))
+                    .fill(section.tint.opacity(isSelected ? 0.6 : 0.25)))
             Text(section.title).font(.rounded(13.5, .medium))
             Spacer()
             if let badge {

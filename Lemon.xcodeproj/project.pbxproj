@@ -26,6 +26,8 @@
 		9F33EC7A7C763C8FED29CD30 /* AppsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17AD8D02AEC1A7398C0384B8 /* AppsView.swift */; };
 		A486C68469A02D6813631BD6 /* CleanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B33D4F194F7FF3785B8AAAF0 /* CleanView.swift */; };
 		A4F6E0C8855F69DFC7D46DF4 /* SystemMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A405780590A7264FB77CA29 /* SystemMetrics.swift */; };
+		A8305F65DA1D56F546244B7F /* SpeedTestModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 377E1A8768A14E535767C065 /* SpeedTestModel.swift */; };
+		AE9138F47B338A525F647365 /* SpeedTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE567574C39E9F9E50C05617 /* SpeedTestView.swift */; };
 		B433BD53AFDEFF644087E295 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D17E3FFAF0A25578C3E6E8F /* Components.swift */; };
 		BD858C9E8DFDD32816742C40 /* StartupItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC77946EF9334321A178730 /* StartupItems.swift */; };
 		CB48902D0022C5232E6C6A4B /* OptimizeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DFC46E734E24B400C685F8 /* OptimizeView.swift */; };
@@ -48,6 +50,7 @@
 		292C27802C5C6CF0BB0CFE7B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		329E36B44C93A7D61617206B /* LemonApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LemonApp.swift; sourceTree = "<group>"; };
 		35D37E42B6B8DD8FCB6BE674 /* SystemMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemMonitor.swift; sourceTree = "<group>"; };
+		377E1A8768A14E535767C065 /* SpeedTestModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTestModel.swift; sourceTree = "<group>"; };
 		3B63E9273200B58F88D2133D /* FileSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileSystem.swift; sourceTree = "<group>"; };
 		4664207D76B18F0D3553859F /* Lemon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lemon.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		47929FA44FFC9B835C98FEC2 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
@@ -66,6 +69,7 @@
 		8D17E3FFAF0A25578C3E6E8F /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		9F24E98D8C5BA376EB2BF6E8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A1FC83E7722D4838A5804BF5 /* CleanCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanCatalog.swift; sourceTree = "<group>"; };
+		AE567574C39E9F9E50C05617 /* SpeedTestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTestView.swift; sourceTree = "<group>"; };
 		B33D4F194F7FF3785B8AAAF0 /* CleanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanView.swift; sourceTree = "<group>"; };
 		B50FFC97AA4FFDB7D1D9295C /* AppInventory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInventory.swift; sourceTree = "<group>"; };
 		B5A90AD33A12DE4E82BBD2B5 /* OptimizeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptimizeModel.swift; sourceTree = "<group>"; };
@@ -107,6 +111,15 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		3A266068FA9EA6560E5AFC4B /* SpeedTest */ = {
+			isa = PBXGroup;
+			children = (
+				377E1A8768A14E535767C065 /* SpeedTestModel.swift */,
+				AE567574C39E9F9E50C05617 /* SpeedTestView.swift */,
+			);
+			path = SpeedTest;
+			sourceTree = "<group>";
+		};
 		3D452B174FF4242217FE384F /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -134,6 +147,7 @@
 				B1A659DA27C2C59C8392A56D /* MenuBar */,
 				ED23EB02077A0603428FDCB6 /* Optimize */,
 				CB060B6698E80E4D8D10BCFD /* Settings */,
+				3A266068FA9EA6560E5AFC4B /* SpeedTest */,
 				11549D97634261797D1A6C78 /* Status */,
 			);
 			path = Features;
@@ -332,6 +346,8 @@
 				022E356DC090425F1894A53F /* SettingsView.swift in Sources */,
 				83CA17B545CCAB3275E760FF /* Shell.swift in Sources */,
 				3D46E2C3141AB3DD9655B7F4 /* SliceGauge.swift in Sources */,
+				A8305F65DA1D56F546244B7F /* SpeedTestModel.swift in Sources */,
+				AE9138F47B338A525F647365 /* SpeedTestView.swift in Sources */,
 				BD858C9E8DFDD32816742C40 /* StartupItems.swift in Sources */,
 				495A2C044B91A098ACB88736 /* StatusView.swift in Sources */,
 				A4F6E0C8855F69DFC7D46DF4 /* SystemMetrics.swift in Sources */,

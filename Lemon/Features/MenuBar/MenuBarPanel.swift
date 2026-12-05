@@ -68,9 +68,9 @@ struct MenuBarPanel: View {
             }
 
             HStack {
-                Label(Fmt.rate(monitor.network.downRate), systemImage: "arrow.down").foregroundStyle(Citrus.sky)
+                Label(Fmt.rate(monitor.network.downRate), systemImage: "arrow.down").foregroundStyle(Citrus.sky.deep)
                 Spacer()
-                Label(Fmt.rate(monitor.network.upRate), systemImage: "arrow.up").foregroundStyle(Citrus.orange)
+                Label(Fmt.rate(monitor.network.upRate), systemImage: "arrow.up").foregroundStyle(Citrus.orange.deep)
                 Spacer()
                 Text(monitor.network.kind).foregroundStyle(Citrus.inkFaint)
             }

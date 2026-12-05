@@ -91,7 +91,7 @@ private struct PermissionSettings: View {
                     }
                     Spacer()
                     if fda {
-                        Label("Accordé", systemImage: "checkmark.circle.fill").foregroundStyle(Citrus.leaf)
+                        Label("Accordé", systemImage: "checkmark.circle.fill").foregroundStyle(Citrus.leafDeep)
                     } else {
                         Button("Ouvrir Réglages") { Permissions.openFullDiskAccessSettings() }
                     }

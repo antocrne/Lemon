@@ -3,7 +3,7 @@ import AppKit
 import Observation
 
 enum AppSection: String, CaseIterable, Identifiable, Hashable {
-    case clean, apps, optimize, analyze, status, doctor
+    case clean, apps, optimize, analyze, status, speed, doctor
 
     var id: String { rawValue }
 
@@ -14,6 +14,7 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
         case .optimize: "Optimiser"
         case .analyze: "Espace disque"
         case .status: "Moniteur"
+        case .speed: "Connexion"
         case .doctor: "Bilan"
         }
     }
@@ -25,6 +26,7 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
         case .optimize: "bolt.heart"
         case .analyze: "chart.pie"
         case .status: "waveform.path.ecg"
+        case .speed: "speedometer"
         case .doctor: "stethoscope"
         }
     }
@@ -36,6 +38,7 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
         case .optimize: Citrus.lime
         case .analyze: Citrus.grapefruit
         case .status: Citrus.sky
+        case .speed: Citrus.kumquat
         case .doctor: Citrus.bergamot
         }
     }

@@ -153,6 +153,6 @@ private struct TaskRow: View {
         case .skipped(let t): (t, Citrus.kumquat)
         case .failed(let t): (t, Citrus.bloodOrange)
         }
-        return Text(text).font(.rounded(11.5, .medium)).foregroundStyle(color).lineLimit(2)
+        return Text(text).font(.rounded(11.5, .medium)).foregroundStyle(color.deep).lineLimit(2)
     }
 }

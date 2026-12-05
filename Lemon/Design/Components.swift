@@ -27,7 +27,7 @@ struct HeroPanel<Content: View>: View {
                 ZStack(alignment: .topTrailing) {
                     LinearGradient(colors: [Citrus.heroTop, Citrus.heroBottom], startPoint: .topLeading, endPoint: .bottomTrailing)
                     WedgesShape(segments: 10, progress: 1)
-                        .fill(Citrus.lemon.opacity(0.16))
+                        .fill(Citrus.lemon.opacity(0.22))
                         .frame(width: 320, height: 320)
                         .offset(x: 110, y: -130)
                     WedgesShape(segments: 10, progress: 1)
@@ -85,8 +85,8 @@ private struct ZestButtonBody: View {
             .foregroundStyle(foreground)
             .background(Capsule(style: .continuous).fill(background))
             .overlay(Capsule(style: .continuous).strokeBorder(border, lineWidth: 1))
-            .shadow(color: kind == .primary && isEnabled ? Citrus.zest.opacity(0.35) : .clear,
-                    radius: configuration.isPressed ? 2 : 8, y: configuration.isPressed ? 1 : 4)
+            .shadow(color: kind == .primary && isEnabled ? Color.black.opacity(configuration.isPressed ? 0 : 0.05) : .clear,
+                    radius: 2, y: 1)
             .scaleEffect(configuration.isPressed ? 0.95 : 1)
             .opacity(isEnabled ? 1 : 0.45)
             .animation(.spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
@@ -97,25 +97,25 @@ private struct ZestButtonBody: View {
         switch kind {
         case .primary: Citrus.onLemon
         case .secondary, .quiet: Citrus.ink
-        case .danger: .white
+        case .danger: Citrus.bloodOrange.deep
         }
     }
 
     private var background: AnyShapeStyle {
         switch kind {
-        case .primary: AnyShapeStyle(LinearGradient(colors: [Citrus.lemon, Citrus.zest], startPoint: .top, endPoint: .bottom))
+        case .primary: AnyShapeStyle(Citrus.lemon)
         case .secondary: AnyShapeStyle(Citrus.card)
         case .quiet: AnyShapeStyle(Color.clear)
-        case .danger: AnyShapeStyle(Citrus.bloodOrange)
+        case .danger: AnyShapeStyle(Citrus.bloodOrange.opacity(0.25))
         }
     }
 
     private var border: Color {
         switch kind {
-        case .primary: Citrus.zest.opacity(0.7)
+        case .primary: Citrus.rind.opacity(0.8)
         case .secondary: Citrus.line
         case .quiet: .clear
-        case .danger: Citrus.bloodOrange
+        case .danger: Citrus.bloodOrange.opacity(0.55)
         }
     }
 }
@@ -190,9 +190,9 @@ struct IconChip: View {
     var body: some View {
         Image(systemName: symbol)
             .font(.system(size: size * 0.45, weight: .semibold))
-            .foregroundStyle(tint)
+            .foregroundStyle(tint.deep)
             .frame(width: size, height: size)
-            .background(RoundedRectangle(cornerRadius: size * 0.32, style: .continuous).fill(tint.opacity(0.16)))
+            .background(RoundedRectangle(cornerRadius: size * 0.32, style: .continuous).fill(tint.opacity(0.3)))
     }
 }
 
@@ -208,8 +208,8 @@ struct Pill: View {
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 3)
-        .foregroundStyle(tint)
-        .background(Capsule().fill(tint.opacity(0.14)))
+        .foregroundStyle(tint.deep)
+        .background(Capsule().fill(tint.opacity(0.28)))
         .fixedSize()
     }
 }
@@ -225,7 +225,7 @@ struct JuiceBar: View {
             ZStack(alignment: .leading) {
                 Capsule().fill(Citrus.cardAlt)
                 Capsule()
-                    .fill(LinearGradient(colors: [tint.opacity(0.75), tint], startPoint: .leading, endPoint: .trailing))
+                    .fill(tint)
                     .frame(width: max(height, geo.size.width * min(max(value, 0), 1)))
                     .opacity(value > 0 ? 1 : 0)
             }
@@ -290,8 +290,8 @@ struct PermissionBanner: View {
                     .buttonStyle(.plain).foregroundStyle(Citrus.inkFaint)
             }
             .padding(14)
-            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Citrus.orange.opacity(0.1)))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Citrus.orange.opacity(0.3)))
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Citrus.orange.opacity(0.14)))
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Citrus.orange.opacity(0.4)))
         }
     }
 }
@@ -336,9 +336,9 @@ struct Sparkline: View {
     var body: some View {
         ZStack {
             SparklineShape(values: values, maxValue: maxValue, closed: true)
-                .fill(LinearGradient(colors: [tint.opacity(0.35), tint.opacity(0.02)], startPoint: .top, endPoint: .bottom))
+                .fill(LinearGradient(colors: [tint.opacity(0.45), tint.opacity(0.05)], startPoint: .top, endPoint: .bottom))
             SparklineShape(values: values, maxValue: maxValue)
-                .stroke(tint, style: StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
+                .stroke(tint.deep.opacity(0.7), style: StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
         }
     }
 }

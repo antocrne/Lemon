@@ -371,7 +371,7 @@ private struct ProcessExplanationSheet: View {
                 if !info.warnings.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
                         ForEach(info.warnings, id: \.self) { w in
-                            Label(w, systemImage: "exclamationmark.triangle.fill").font(.rounded(12.5)).foregroundStyle(Citrus.bloodOrange)
+                            Label(w, systemImage: "exclamationmark.triangle.fill").font(.rounded(12.5)).foregroundStyle(Citrus.bloodOrange.deep)
                         }
                     }
                 }

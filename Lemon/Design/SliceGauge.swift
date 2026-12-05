@@ -56,9 +56,9 @@ struct SliceGauge: View {
                         Circle().fill(Citrus.pith)
                     }
                     ZStack {
-                        WedgesShape(segments: segments, progress: 1).fill(tint.opacity(0.2))
+                        WedgesShape(segments: segments, progress: 1).fill(tint.opacity(0.22))
                         WedgesShape(segments: segments, progress: progress)
-                            .fill(RadialGradient(colors: [tint.opacity(0.65), tint], center: .center, startRadius: 0, endRadius: s * 0.45))
+                            .fill(RadialGradient(colors: [tint.opacity(0.8), tint], center: .center, startRadius: 0, endRadius: s * 0.45))
                         WedgesShape(segments: segments, progress: 1)
                             .stroke(Citrus.pith, style: StrokeStyle(lineWidth: separator, lineJoin: .round))
                     }

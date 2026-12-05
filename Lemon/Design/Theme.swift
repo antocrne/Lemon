@@ -19,43 +19,61 @@ extension Color {
             appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? NSColor(hex: dark) : NSColor(hex: light)
         })
     }
+
+    /// Variante lisible d'une teinte pastel, pour le texte et les icônes posés sur un fond de cette teinte.
+    /// En clair : plus sombre et un peu plus saturée. En sombre : légèrement éclaircie.
+    var deep: Color {
+        let base = NSColor(self)
+        return Color(nsColor: NSColor(name: nil) { appearance in
+            var resolved = base
+            appearance.performAsCurrentDrawingAppearance {
+                resolved = base.usingColorSpace(.sRGB) ?? base
+            }
+            var h: CGFloat = 0, s: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+            resolved.getHue(&h, saturation: &s, brightness: &b, alpha: &a)
+            let isDark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            return isDark
+                ? NSColor(hue: h, saturation: s * 0.8, brightness: min(1, b * 1.08), alpha: a)
+                : NSColor(hue: h, saturation: min(1, s * 1.3 + 0.12), brightness: b * 0.58, alpha: a)
+        })
+    }
 }
 
-/// Palette de Lemon : pulpe, écorce, zeste et feuille.
+/// Palette de Lemon : pulpe, écorce, zeste et feuille — en tons pastel, doux et crémeux.
 enum Citrus {
     // Marque
-    static let lemon = Color(hex: 0xFFD43B)
-    static let zest = Color(hex: 0xF5B700)
-    static let rind = Color.adaptive(0xEDB600, 0xD9A600)
-    static let pith = Color.adaptive(0xFFF7D6, 0x3A3522)
-    static let leaf = Color.adaptive(0x3F8F3A, 0x86CF6B)
-    static let leafDeep = Color.adaptive(0x24612A, 0x5FAE48)
-    static let onLemon = Color(hex: 0x2A2610)
+    static let lemon = Color.adaptive(0xF8E38C, 0xE6D07C)      // pulpe beurre
+    static let zest = Color.adaptive(0xEFCF6B, 0xE0C46A)       // zeste un peu plus soutenu
+    static let rind = Color.adaptive(0xEBD27E, 0xC9B466)
+    static let pith = Color.adaptive(0xFFFAEA, 0x2E2B22)
+    static let leaf = Color.adaptive(0x84B279, 0xA6CB96)       // feuille sauge
+    static let leafDeep = Color.adaptive(0x4F7C47, 0xBCDAAE)
+    static let onLemon = Color(hex: 0x3A3315)
 
     // Famille d'agrumes (graphiques, catégories)
-    static let lime = Color.adaptive(0x7DBA2F, 0xA7DB5C)
-    static let orange = Color.adaptive(0xEF8A2B, 0xFFA64D)
-    static let grapefruit = Color.adaptive(0xE05A63, 0xFF7B82)
-    static let bloodOrange = Color.adaptive(0xC8442F, 0xFF7A5C)
-    static let bergamot = Color.adaptive(0x3F8C7A, 0x7CC6B1)
-    static let yuzu = Color.adaptive(0xD6C21C, 0xE8DC5A)
-    static let kumquat = Color.adaptive(0xF2A33A, 0xFFBE5C)
-    static let fingerLime = Color.adaptive(0x8D5BA8, 0xC08FDA)
-    static let sky = Color.adaptive(0x4F8FCF, 0x86B9EC)
-    static let sand = Color.adaptive(0xB9AC86, 0x8E866B)
+    static let lime = Color.adaptive(0xB3D47F, 0xC2DE98)
+    static let orange = Color.adaptive(0xF2B386, 0xF0BE96)      // pêche
+    static let grapefruit = Color.adaptive(0xEDA3A6, 0xEFB0B1)  // rose pamplemousse
+    static let bloodOrange = Color.adaptive(0xE38C7C, 0xEC9E8D) // corail doux
+    static let bergamot = Color.adaptive(0x8EC3B2, 0x9DCFBF)    // menthe
+    static let yuzu = Color.adaptive(0xE6D97E, 0xE6DC96)
+    static let kumquat = Color.adaptive(0xF3C27F, 0xF4CB90)
+    static let fingerLime = Color.adaptive(0xBFA9DB, 0xC9B7E2)  // lavande
+    static let sky = Color.adaptive(0x9CBFE2, 0xA9C8E7)         // bleu poudré
+    static let sand = Color.adaptive(0xCEC4A7, 0x9D957D)
 
     // Surfaces
-    static let canvas = Color.adaptive(0xFFFCF0, 0x15140F)
-    static let card = Color.adaptive(0xFFFFFF, 0x1F1D16)
-    static let cardAlt = Color.adaptive(0xFFF7DC, 0x29261C)
-    static let heroTop = Color.adaptive(0xFFF0A6, 0x332E16)
-    static let heroBottom = Color.adaptive(0xFFFAE6, 0x1D1B13)
-    static let line = Color.adaptive(0xF0E5BC, 0x37332A)
+    static let canvas = Color.adaptive(0xFBF9F1, 0x1A1915)
+    static let card = Color.adaptive(0xFFFEFB, 0x23221D)
+    static let cardAlt = Color.adaptive(0xF6F2E3, 0x2C2A24)
+    static let heroTop = Color.adaptive(0xFBF1C8, 0x33301F)
+    static let heroBottom = Color.adaptive(0xFCF8EA, 0x23221C)
+    static let line = Color.adaptive(0xEEE8D6, 0x38352D)
 
     // Texte
-    static let ink = Color.adaptive(0x29271C, 0xF6F1DC)
-    static let inkSoft = Color.adaptive(0x6F6A52, 0xAAA48A)
-    static let inkFaint = Color.adaptive(0xA9A386, 0x6E6955)
+    static let ink = Color.adaptive(0x3A372C, 0xF2EEE1)
+    static let inkSoft = Color.adaptive(0x7B7664, 0xACA692)
+    static let inkFaint = Color.adaptive(0xAEA994, 0x76715F)
 }
 
 extension Font {
