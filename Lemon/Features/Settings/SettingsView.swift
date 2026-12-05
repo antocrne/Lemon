@@ -62,7 +62,7 @@ private struct CleaningSettings: View {
                 }
                 ForEach(settings.protectedPaths, id: \.self) { path in
                     HStack {
-                        Image(systemName: "lock.fill").foregroundStyle(Citrus.leaf)
+                        Image(systemName: "lock.fill").foregroundStyle(Agrume.inkFaint)
                         Text(path.abbreviatingHome).lineLimit(1).truncationMode(.middle)
                         Spacer()
                         Button("Retirer") { settings.unprotect(path) }
@@ -91,7 +91,7 @@ private struct PermissionSettings: View {
                     }
                     Spacer()
                     if fda {
-                        Label("Accordé", systemImage: "checkmark.circle.fill").foregroundStyle(Citrus.leafDeep)
+                        Label("Accordé", systemImage: "checkmark.circle.fill").foregroundStyle(Agrume.leaf)
                     } else {
                         Button("Ouvrir Réglages") { Permissions.openFullDiskAccessSettings() }
                     }
