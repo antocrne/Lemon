@@ -336,6 +336,9 @@ struct ScreenHeader<Actions: View>: View {
     var subtitle: String? = nil
     /// `true` : actions sous le titre (Bilan) ; `false` : à droite (par défaut).
     var actionsBelow = false
+    /// Pastille d'avertissement à côté du sur-titre (ex. accès disque limité).
+    var alert: String? = nil
+    var alertAction: (() -> Void)? = nil
     @ViewBuilder var actions: Actions
 
     var body: some View {
@@ -355,12 +358,17 @@ struct ScreenHeader<Actions: View>: View {
 
     private var text: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(eyebrow).font(.ui(13, .medium)).foregroundStyle(Agrume.inkMuted)
+            HStack(spacing: 10) {
+                Text(eyebrow).font(.ui(13, .medium)).foregroundStyle(Agrume.inkMuted)
+                    .contentTransition(.numericText())
+                if let alert, let alertAction { AlertPill(text: alert, action: alertAction) }
+            }
+            .frame(minHeight: 28, alignment: .leading)
             Text(title)
                 .displayStyle(.title)
                 .lineLimit(1).minimumScaleFactor(0.6)
                 .contentTransition(.numericText())
-                .padding(.top, 12)
+                .padding(.top, 6)
             if let subtitle {
                 Text(subtitle).font(.ui(15)).foregroundStyle(Agrume.inkSoft)
                     .lineLimit(2)
