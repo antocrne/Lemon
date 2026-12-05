@@ -120,7 +120,7 @@ private struct CleanScreenOverlay: View {
                     HStack(spacing: 10) {
                         WedgesShape(segments: 8, progress: 1).fill(Color(hex: 0xFFD43B).opacity(0.5)).frame(width: 14, height: 14)
                         Text("Essuyage de l'écran · sortie dans \(left / 60):\(String(format: "%02d", left % 60)) · maintenez Échap pour quitter")
-                            .font(.rounded(12, .medium))
+                            .font(.ui(12, .medium))
                     }
                     .foregroundStyle(.white.opacity(0.35))
                     .padding(.bottom, 30)

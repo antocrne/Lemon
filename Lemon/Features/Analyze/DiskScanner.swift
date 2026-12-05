@@ -20,23 +20,6 @@ enum FileKind: String, CaseIterable {
         }
     }
 
-    var color: Color {
-        switch self {
-        case .folder: Citrus.lemon
-        case .app: Citrus.orange
-        case .image: Citrus.grapefruit
-        case .video: Citrus.fingerLime
-        case .audio: Citrus.bergamot
-        case .archive: Citrus.lime
-        case .diskImage: Citrus.kumquat
-        case .document: Citrus.sky
-        case .developer: Citrus.leaf
-        case .design: Citrus.bloodOrange
-        case .data: Citrus.yuzu
-        case .other: Citrus.sand
-        }
-    }
-
     var symbol: String {
         switch self {
         case .folder: "folder.fill"

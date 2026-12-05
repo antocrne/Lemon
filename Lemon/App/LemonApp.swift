@@ -30,18 +30,6 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
         case .doctor: "stethoscope"
         }
     }
-
-    var tint: Color {
-        switch self {
-        case .clean: Citrus.zest
-        case .apps: Citrus.orange
-        case .optimize: Citrus.lime
-        case .analyze: Citrus.grapefruit
-        case .status: Citrus.sky
-        case .speed: Citrus.kumquat
-        case .doctor: Citrus.bergamot
-        }
-    }
 }
 
 @Observable @MainActor

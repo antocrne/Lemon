@@ -55,23 +55,6 @@ enum CleanCategory: String, CaseIterable, Identifiable {
         case .trash: "trash"
         }
     }
-
-    var tint: Color {
-        switch self {
-        case .system: Citrus.bergamot
-        case .apps: Citrus.zest
-        case .browsers: Citrus.sky
-        case .developer: Citrus.leaf
-        case .ai: Citrus.fingerLime
-        case .communication: Citrus.orange
-        case .cloud: Citrus.sky
-        case .design: Citrus.grapefruit
-        case .logs: Citrus.sand
-        case .installers: Citrus.kumquat
-        case .misc: Citrus.yuzu
-        case .trash: Citrus.bloodOrange
-        }
-    }
 }
 
 enum CleanSafety {
