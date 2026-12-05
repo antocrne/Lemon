@@ -1,32 +1,36 @@
 import SwiftUI
 
+/// Applications — non maquetté : même système que les écrans « C · … ».
 struct AppsView: View {
     @Bindable var model: AppsModel
 
     var body: some View {
-        ScreenScroll {
-            hero
-            Picker("", selection: $model.segment) {
-                ForEach(AppsModel.Segment.allCases) { Text($0.rawValue).tag($0) }
+        AgrumeScreen {
+            ScreenHeader(eyebrow: "Applications · \(model.segment.rawValue)", title: headline, subtitle: subline) {
+                actions
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .frame(maxWidth: 480)
 
-            switch model.segment {
-            case .uninstall: UninstallList(model: model)
-            case .startup: StartupList(model: model)
-            case .orphans: OrphanList(model: model)
+            SegmentTabs(selection: $model.segment, options: AppsModel.Segment.allCases.map { ($0, $0.rawValue) })
+                .padding(.top, 24)
+
+            Group {
+                switch model.segment {
+                case .uninstall: UninstallList(model: model)
+                case .startup: StartupList(model: model)
+                case .orphans: OrphanList(model: model)
+                }
             }
+            .padding(.top, 18)
         }
         .overlay(alignment: .bottom) {
             if let toast = model.toast {
                 Text(toast)
-                    .font(.rounded(13, .semibold))
-                    .foregroundStyle(Citrus.onLemon)
-                    .padding(.horizontal, 18).padding(.vertical, 10)
-                    .background(Capsule().fill(Citrus.lemon).shadow(color: .black.opacity(0.15), radius: 10, y: 4))
-                    .padding(.bottom, 20)
+                    .font(.ui(13, .semibold))
+                    .foregroundStyle(Agrume.primaryLabel)
+                    .padding(.horizontal, 18)
+                    .frame(height: 40)
+                    .background(Capsule().fill(Agrume.primaryFill))
+                    .padding(.bottom, 24)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
@@ -38,24 +42,53 @@ struct AppsView: View {
         }
     }
 
-    private var hero: some View {
-        HeroPanel {
-            HStack(spacing: 24) {
-                ZStack {
-                    SliceGauge(progress: 1, tint: Citrus.orange).frame(width: 110, height: 110)
-                    Image(systemName: "square.grid.2x2.fill").font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(Citrus.onLemon.opacity(0.75))
-                        .padding(8).background(Circle().fill(Citrus.pith))
+    private var headline: String {
+        switch model.segment {
+        case .uninstall:
+            model.loadingApps ? "Inventaire du verger…" : "\(Fmt.plural(model.apps.count, "app")), \(Fmt.bytes(model.totalAppsSize))."
+        case .startup:
+            model.loadingStartup ? "On regarde au démarrage…" : "\(Fmt.plural(model.startupItems.count, "agent")) au démarrage."
+        case .orphans:
+            model.loadingOrphans ? "On cherche les restes…"
+                : (model.orphans.isEmpty ? "Aucun reste." : "\(Fmt.bytes(model.orphans.reduce(0) { $0 + $1.size })) de restes.")
+        }
+    }
+
+    private var subline: String {
+        switch model.segment {
+        case .uninstall: "Désinstallez proprement : l'app, ses préférences, caches, conteneurs et agents de démarrage."
+        case .startup: "Les éléments marqués « Cassé » pointent vers un programme qui n'existe plus."
+        case .orphans: "Données d'apps déjà supprimées. Certaines appartiennent à des outils sans app visible : vérifiez."
+        }
+    }
+
+    @ViewBuilder private var actions: some View {
+        switch model.segment {
+        case .uninstall:
+            Button("Actualiser") { model.loadApps() }.buttonStyle(.agrume(.secondary))
+            Button {
+                model.prepareUninstall()
+            } label: {
+                if model.preparingPlan || model.working {
+                    ProgressView().controlSize(.small)
+                } else {
+                    Text(model.selectedApps.isEmpty ? "Désinstaller"
+                         : "Désinstaller \(model.selectedApps.count) · \(Fmt.bytes(model.selectedAppsSize))")
                 }
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("APPLICATIONS").font(.rounded(12, .bold)).tracking(1).foregroundStyle(Citrus.leafDeep)
-                    Text(model.loadingApps ? "Inventaire du verger…" : "\(Fmt.plural(model.apps.count, "app")) · \(Fmt.bytes(model.totalAppsSize))")
-                        .font(.rounded(28, .bold)).foregroundStyle(Citrus.ink)
-                    Text("Désinstallez proprement : l'app, ses préférences, caches, conteneurs et agents de démarrage.")
-                        .font(.rounded(14)).foregroundStyle(Citrus.inkSoft)
-                }
-                Spacer()
             }
+            .buttonStyle(.agrume(.primary))
+            .disabled(model.selectedApps.isEmpty || model.preparingPlan || model.working)
+        case .startup:
+            Button("Éléments de connexion…") { Permissions.openLoginItemsSettings() }.buttonStyle(.agrume(.secondary))
+            Button("Actualiser") { model.loadStartup() }.buttonStyle(.agrume(.secondary))
+        case .orphans:
+            Button("Actualiser") { model.loadOrphans() }.buttonStyle(.agrume(.secondary))
+            Button(model.selectedOrphans.isEmpty ? "Mettre à la Corbeille"
+                   : "Mettre \(Fmt.bytes(model.orphans.filter { model.selectedOrphans.contains($0.id) }.reduce(0) { $0 + $1.size })) à la Corbeille") {
+                model.removeOrphans()
+            }
+            .buttonStyle(.agrume(.primary))
+            .disabled(model.selectedOrphans.isEmpty)
         }
     }
 }
@@ -66,42 +99,28 @@ private struct UninstallList: View {
     @Bindable var model: AppsModel
 
     var body: some View {
-        Card(padding: 0) {
-            VStack(spacing: 0) {
-                HStack(spacing: 10) {
-                    TextField("Rechercher une app", text: $model.search).textFieldStyle(.roundedBorder).frame(maxWidth: 260)
-                    Picker("Trier par", selection: $model.sort) {
-                        ForEach(AppsModel.Sort.allCases) { Text($0.rawValue).tag($0) }
-                    }
-                    .frame(width: 230)
-                    Spacer()
-                    Button { model.loadApps() } label: { Image(systemName: "arrow.clockwise") }
-                        .buttonStyle(.zest(.secondary, compact: true)).help("Actualiser")
-                    Button {
-                        model.prepareUninstall()
-                    } label: {
-                        if model.preparingPlan || model.working {
-                            ProgressView().controlSize(.small)
-                        } else {
-                            Text(model.selectedApps.isEmpty ? "Désinstaller"
-                                 : "Désinstaller \(model.selectedApps.count) · \(Fmt.bytes(model.selectedAppsSize))")
-                        }
-                    }
-                    .buttonStyle(.zest(.primary, compact: true))
-                    .disabled(model.selectedApps.isEmpty || model.preparingPlan || model.working)
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 12) {
+                TextField("Rechercher une app", text: $model.search)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(maxWidth: 260)
+                Picker("Trier par", selection: $model.sort) {
+                    ForEach(AppsModel.Sort.allCases) { Text($0.rawValue).tag($0) }
                 }
-                .padding(14)
-                Divider().overlay(Citrus.line)
-                if model.loadingApps {
-                    ProgressView().padding(40)
-                } else if model.visibleApps.isEmpty {
-                    EmptyState(symbol: "magnifyingglass", title: "Aucune app", message: "Aucune application ne correspond à la recherche.")
-                }
-                LazyVStack(spacing: 0) {
-                    ForEach(model.visibleApps) { app in
-                        AppRow(model: model, app: app)
-                        Divider().overlay(Citrus.line).padding(.leading, 84)
-                    }
+                .font(.ui(13))
+                .frame(width: 230)
+            }
+            .padding(.bottom, 12)
+
+            if model.loadingApps {
+                ProgressView().controlSize(.small).padding(.vertical, 30)
+            } else if model.visibleApps.isEmpty {
+                Text("Aucune application ne correspond à la recherche.")
+                    .font(.ui(14)).foregroundStyle(Agrume.inkSoft).padding(.vertical, 30)
+            }
+            LazyVStack(spacing: 0) {
+                ForEach(model.visibleApps) { app in
+                    AppRow(model: model, app: app)
                 }
             }
         }
@@ -114,41 +133,34 @@ private struct AppRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            LemonCheckbox(state: model.selectedApps.contains(app.id) ? .on : .off, disabled: app.isProtected) { model.toggle(app) }
-            Image(nsImage: NSWorkspace.shared.icon(forFile: app.path)).resizable().frame(width: 34, height: 34)
+            AgrumeCheckbox(state: model.selectedApps.contains(app.id) ? .on : .off, disabled: app.isProtected, label: app.name) {
+                model.toggle(app)
+            }
+            Image(nsImage: NSWorkspace.shared.icon(forFile: app.path)).resizable().frame(width: 30, height: 30)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
-                    Text(app.name).font(.rounded(13.5, .semibold)).foregroundStyle(Citrus.ink).lineLimit(1)
-                    Pill(text: app.source.rawValue, tint: sourceTint)
-                    if app.isProtected { Pill(text: "Système", tint: Citrus.sand, symbol: "lock.fill") }
+                    Text(app.name).font(.ui(14, .medium)).foregroundStyle(Agrume.ink).lineLimit(1)
+                    Tag(text: app.source.rawValue, tone: .neutral)
+                    if app.isProtected { Tag(text: "Système", tone: .neutral) }
                 }
                 Text([app.version.map { "v\($0)" }, app.lastUsed.map { "utilisée \(Fmt.relative($0))" } ?? "jamais ouverte"]
                         .compactMap { $0 }.joined(separator: " · "))
-                    .font(.rounded(11.5)).foregroundStyle(Citrus.inkFaint)
+                    .font(.ui(12)).foregroundStyle(Agrume.inkMuted)
             }
             Spacer()
             if let size = app.size {
-                Text(Fmt.bytes(size)).font(.rounded(13, .semibold)).monospacedDigit().foregroundStyle(Citrus.inkSoft)
+                Text(Fmt.bytes(size)).font(.ui(14, .semibold)).monospacedDigit().foregroundStyle(Agrume.ink)
             } else {
                 ProgressView().controlSize(.mini)
             }
         }
-        .padding(.horizontal, 16)
         .padding(.vertical, 9)
+        .overlay(alignment: .top) { Hairline() }
         .contentShape(Rectangle())
         .onTapGesture { model.toggle(app) }
         .contextMenu {
             Button("Révéler dans le Finder") { FileRemover.reveal(app.path) }
             if let id = app.bundleID { Button("Copier l'identifiant") { FileRemover.copyPath(id) } }
-        }
-    }
-
-    private var sourceTint: Color {
-        switch app.source {
-        case .appStore: Citrus.sky
-        case .homebrew: Citrus.orange
-        case .apple: Citrus.sand
-        case .web: Citrus.leaf
         }
     }
 }
@@ -159,62 +171,65 @@ private struct UninstallSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 12) {
-                IconChip(symbol: "trash", tint: Citrus.bloodOrange, size: 38)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Désinstaller \(Fmt.plural(model.plan.count, "application"))").font(.rounded(19, .bold))
-                    Text("Total : \(Fmt.bytes(model.plan.reduce(0) { $0 + $1.total })). Les éléments de votre session vont dans la Corbeille ; les éléments système sont supprimés avec votre mot de passe.")
-                        .font(.rounded(12)).foregroundStyle(Citrus.inkSoft)
-                }
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Désinstaller \(Fmt.plural(model.plan.count, "application")).").displayStyle(.block)
+                Text("Total : \(Fmt.bytes(model.plan.reduce(0) { $0 + $1.total })). Les éléments de votre session vont dans la Corbeille ; les éléments système sont supprimés avec votre mot de passe.")
+                    .font(.ui(13)).foregroundStyle(Agrume.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 18) {
                     ForEach($model.plan) { $p in
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: 0) {
                             HStack(spacing: 10) {
-                                Image(nsImage: NSWorkspace.shared.icon(forFile: p.app.path)).resizable().frame(width: 28, height: 28)
-                                Text(p.app.name).font(.rounded(14, .semibold))
+                                Image(nsImage: NSWorkspace.shared.icon(forFile: p.app.path)).resizable().frame(width: 26, height: 26)
+                                Text(p.app.name).font(.ui(15, .semibold))
                                 if NSRunningApplication.runningApplications(withBundleIdentifier: p.app.bundleID ?? "-").isEmpty == false {
-                                    Pill(text: "Sera fermée", tint: Citrus.orange, symbol: "app.badge")
+                                    Tag(text: "Sera fermée")
                                 }
                                 Spacer()
-                                Text(Fmt.bytes(p.total)).font(.rounded(13, .semibold)).monospacedDigit()
+                                Text(Fmt.bytes(p.total)).font(.ui(14, .semibold)).monospacedDigit()
                             }
+                            .padding(.bottom, 8)
                             if p.remnants.isEmpty {
-                                Text("Aucun reste trouvé.").font(.rounded(12)).foregroundStyle(Citrus.inkFaint).padding(.leading, 38)
+                                Text("Aucun reste trouvé.").font(.ui(12)).foregroundStyle(Agrume.inkMuted).padding(.leading, 36)
                             }
                             ForEach(p.remnants) { r in
                                 HStack(spacing: 10) {
-                                    LemonCheckbox(state: p.selectedRemnants.contains(r.id) ? .on : .off) {
+                                    AgrumeCheckbox(state: p.selectedRemnants.contains(r.id) ? .on : .off, size: 16, label: r.kind) {
                                         if p.selectedRemnants.contains(r.id) { p.selectedRemnants.remove(r.id) } else { p.selectedRemnants.insert(r.id) }
                                     }
                                     VStack(alignment: .leading, spacing: 1) {
-                                        Text(r.kind).font(.rounded(12, .medium))
-                                        Text(r.path.abbreviatingHome).font(.system(size: 10.5, design: .monospaced))
-                                            .foregroundStyle(Citrus.inkFaint).lineLimit(1).truncationMode(.middle)
+                                        Text(r.kind).font(.ui(13, .medium))
+                                        Text(r.path.abbreviatingHome).font(.ui(11)).foregroundStyle(Agrume.inkMuted)
+                                            .lineLimit(1).truncationMode(.middle)
                                     }
-                                    if r.needsAdmin { Image(systemName: "lock.fill").font(.caption2).foregroundStyle(Citrus.inkFaint) }
+                                    if r.needsAdmin {
+                                        Image(systemName: "lock").font(.system(size: 11)).foregroundStyle(Agrume.inkFaint)
+                                            .accessibilityLabel("Mot de passe requis")
+                                    }
                                     Spacer()
-                                    Text(Fmt.bytes(r.size)).font(.rounded(11.5)).monospacedDigit().foregroundStyle(Citrus.inkSoft)
+                                    Text(Fmt.bytes(r.size)).font(.ui(12)).monospacedDigit().foregroundStyle(Agrume.inkSoft)
                                 }
-                                .padding(.leading, 38)
+                                .padding(.vertical, 7)
+                                .padding(.leading, 36)
+                                .overlay(alignment: .top) { Hairline().padding(.leading, 36) }
                             }
                         }
-                        .padding(12)
-                        .background(RoundedRectangle(cornerRadius: 14).fill(Citrus.card))
                     }
                 }
             }
             .frame(maxHeight: 420)
-            HStack {
+            HStack(spacing: 10) {
                 Spacer()
-                Button("Annuler") { dismiss() }.buttonStyle(.peel).keyboardShortcut(.cancelAction)
-                Button("Désinstaller") { model.runUninstall() }.buttonStyle(.zest(.danger)).keyboardShortcut(.defaultAction)
+                Button("Annuler") { dismiss() }.buttonStyle(.agrume(.secondary, .small)).keyboardShortcut(.cancelAction)
+                Button("Désinstaller") { model.runUninstall() }.buttonStyle(.agrume(.danger, .small)).keyboardShortcut(.defaultAction)
             }
         }
-        .padding(24)
+        .padding(28)
         .frame(width: 620)
-        .background(Citrus.canvas)
+        .background(Agrume.paper)
+        .foregroundStyle(Agrume.ink)
     }
 }
 
@@ -225,47 +240,31 @@ private struct StartupList: View {
     @State private var pendingRemoval: StartupItem?
 
     var body: some View {
-        Card(padding: 0) {
-            VStack(spacing: 0) {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Agents et services lancés automatiquement").font(.rounded(14, .semibold))
-                        Text("Les éléments marqués « cassé » pointent vers un programme qui n'existe plus.")
-                            .font(.rounded(12)).foregroundStyle(Citrus.inkSoft)
-                    }
-                    Spacer()
-                    Button("Éléments de connexion…") { Permissions.openLoginItemsSettings() }
-                        .buttonStyle(.zest(.secondary, compact: true))
-                    Button { model.loadStartup() } label: { Image(systemName: "arrow.clockwise") }
-                        .buttonStyle(.zest(.secondary, compact: true))
-                }
-                .padding(14)
-                Divider().overlay(Citrus.line)
-                if model.loadingStartup { ProgressView().padding(40) }
-                else if model.startupItems.isEmpty {
-                    EmptyState(symbol: "checkmark.circle", title: "Rien au démarrage", message: "Aucun agent tiers ne se lance avec votre Mac.")
-                }
-                LazyVStack(spacing: 0) {
-                    ForEach(model.startupItems) { item in
-                        HStack(spacing: 12) {
-                            IconChip(symbol: item.scope == .user ? "person" : (item.scope == .system ? "gearshape.2" : "person.2"),
-                                     tint: item.programMissing ? Citrus.bloodOrange : Citrus.bergamot, size: 30)
-                            VStack(alignment: .leading, spacing: 2) {
-                                HStack(spacing: 6) {
-                                    Text(item.displayName).font(.rounded(13.5, .semibold)).lineLimit(1)
-                                    if item.programMissing { Pill(text: "Cassé", tint: Citrus.bloodOrange, symbol: "bandage") }
-                                    if item.isLoaded == true { Pill(text: "Actif", tint: Citrus.leaf) }
-                                    if item.keepAlive { Pill(text: "Toujours relancé", tint: Citrus.kumquat) }
-                                }
-                                Text("\(item.scope.rawValue) · \(item.label)").font(.rounded(11)).foregroundStyle(Citrus.inkFaint).lineLimit(1)
+        VStack(alignment: .leading, spacing: 0) {
+            if model.loadingStartup {
+                ProgressView().controlSize(.small).padding(.vertical, 30)
+            } else if model.startupItems.isEmpty {
+                Text("Aucun agent tiers ne se lance avec votre Mac.")
+                    .font(.ui(14)).foregroundStyle(Agrume.inkSoft).padding(.vertical, 30)
+            }
+            LazyVStack(spacing: 0) {
+                ForEach(model.startupItems) { item in
+                    HStack(spacing: 12) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            HStack(spacing: 6) {
+                                Text(item.displayName).font(.ui(14, .medium)).lineLimit(1)
+                                if item.programMissing { Tag(text: "Cassé", tone: .danger) }
+                                if item.isLoaded == true { Tag(text: "Actif", tone: .leaf) }
+                                if item.keepAlive { Tag(text: "Toujours relancé") }
                             }
-                            Spacer()
-                            RoundIconButton(symbol: "magnifyingglass", help: "Révéler le fichier") { FileRemover.reveal(item.path) }
-                            Button("Retirer") { pendingRemoval = item }.buttonStyle(.zest(.secondary, compact: true))
+                            Text("\(item.scope.rawValue) · \(item.label)").font(.ui(12)).foregroundStyle(Agrume.inkMuted).lineLimit(1)
                         }
-                        .padding(.horizontal, 16).padding(.vertical, 10)
-                        Divider().overlay(Citrus.line).padding(.leading, 58)
+                        Spacer()
+                        Button("Révéler") { FileRemover.reveal(item.path) }.buttonStyle(.agrume(.link))
+                        Button("Retirer") { pendingRemoval = item }.buttonStyle(.agrume(.secondary, .mini))
                     }
+                    .padding(.vertical, 10)
+                    .overlay(alignment: .top) { Hairline() }
                 }
             }
         }
@@ -290,48 +289,31 @@ private struct OrphanList: View {
     @Bindable var model: AppsModel
 
     var body: some View {
-        Card(padding: 0) {
-            VStack(spacing: 0) {
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Restes d'apps déjà supprimées").font(.rounded(14, .semibold))
-                        Text("À vérifier : certains éléments appartiennent parfois à des outils sans app visible.")
-                            .font(.rounded(12)).foregroundStyle(Citrus.inkSoft)
-                    }
-                    Spacer()
-                    Button { model.loadOrphans() } label: { Image(systemName: "arrow.clockwise") }
-                        .buttonStyle(.zest(.secondary, compact: true))
-                    Button(model.selectedOrphans.isEmpty ? "Mettre à la Corbeille"
-                           : "Mettre à la Corbeille · \(Fmt.bytes(model.orphans.filter { model.selectedOrphans.contains($0.id) }.reduce(0) { $0 + $1.size }))") {
-                        model.removeOrphans()
-                    }
-                    .buttonStyle(.zest(.primary, compact: true))
-                    .disabled(model.selectedOrphans.isEmpty)
-                }
-                .padding(14)
-                Divider().overlay(Citrus.line)
-                if model.loadingOrphans { ProgressView().padding(40) }
-                else if model.orphans.isEmpty {
-                    EmptyState(symbol: "leaf", title: "Aucun reste", message: "Toutes les données trouvées appartiennent à des apps installées.")
-                }
-                LazyVStack(spacing: 0) {
-                    ForEach(model.orphans) { r in
-                        HStack(spacing: 12) {
-                            LemonCheckbox(state: model.selectedOrphans.contains(r.id) ? .on : .off) {
-                                if model.selectedOrphans.contains(r.id) { model.selectedOrphans.remove(r.id) } else { model.selectedOrphans.insert(r.id) }
-                            }
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text((r.path as NSString).lastPathComponent).font(.rounded(13, .medium)).lineLimit(1)
-                                Text("\(r.kind) · \(r.path.abbreviatingHome)").font(.rounded(11)).foregroundStyle(Citrus.inkFaint)
-                                    .lineLimit(1).truncationMode(.middle)
-                            }
-                            Spacer()
-                            RoundIconButton(symbol: "magnifyingglass", help: "Révéler dans le Finder") { FileRemover.reveal(r.path) }
-                            Text(Fmt.bytes(r.size)).font(.rounded(12.5, .semibold)).monospacedDigit().foregroundStyle(Citrus.inkSoft)
+        VStack(alignment: .leading, spacing: 0) {
+            if model.loadingOrphans {
+                ProgressView().controlSize(.small).padding(.vertical, 30)
+            } else if model.orphans.isEmpty {
+                Text("Toutes les données trouvées appartiennent à des apps installées.")
+                    .font(.ui(14)).foregroundStyle(Agrume.inkSoft).padding(.vertical, 30)
+            }
+            LazyVStack(spacing: 0) {
+                ForEach(model.orphans) { r in
+                    HStack(spacing: 12) {
+                        AgrumeCheckbox(state: model.selectedOrphans.contains(r.id) ? .on : .off,
+                                       label: (r.path as NSString).lastPathComponent) {
+                            if model.selectedOrphans.contains(r.id) { model.selectedOrphans.remove(r.id) } else { model.selectedOrphans.insert(r.id) }
                         }
-                        .padding(.horizontal, 16).padding(.vertical, 9)
-                        Divider().overlay(Citrus.line).padding(.leading, 46)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text((r.path as NSString).lastPathComponent).font(.ui(14, .medium)).lineLimit(1)
+                            Text("\(r.kind) · \(r.path.abbreviatingHome)").font(.ui(12)).foregroundStyle(Agrume.inkMuted)
+                                .lineLimit(1).truncationMode(.middle)
+                        }
+                        Spacer()
+                        Button("Révéler") { FileRemover.reveal(r.path) }.buttonStyle(.agrume(.link))
+                        Text(Fmt.bytes(r.size)).font(.ui(14, .semibold)).monospacedDigit()
                     }
+                    .padding(.vertical, 10)
+                    .overlay(alignment: .top) { Hairline() }
                 }
             }
         }

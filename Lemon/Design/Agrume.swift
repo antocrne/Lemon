@@ -714,6 +714,33 @@ struct Wordmark: View {
     }
 }
 
+// MARK: - Onglets
+
+/// Onglets de sous-section (Applications) : pastille pulpe sur l'onglet actif.
+struct SegmentTabs<Value: Hashable>: View {
+    @Binding var selection: Value
+    let options: [(value: Value, title: String)]
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(options, id: \.value) { option in
+                let active = option.value == selection
+                Button { selection = option.value } label: {
+                    Text(option.title)
+                        .font(.ui(14, active ? .semibold : .regular))
+                        .foregroundStyle(active ? Agrume.ink : Agrume.inkSoft)
+                        .padding(.horizontal, 14)
+                        .frame(height: 34)
+                        .background(Capsule().fill(active ? Agrume.pulp : .clear))
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(active ? .isSelected : [])
+            }
+        }
+    }
+}
+
 // MARK: - Mise en page
 
 /// Disposition en ligne qui passe à la ligne suivante (puces de réparation express).
