@@ -2,19 +2,24 @@ import SwiftUI
 
 struct CleanView: View {
     @Bindable var model: CleanModel
+    var analyze: AnalyzeModel
     @Environment(SystemMonitor.self) private var monitor
     @Environment(LemonSettings.self) private var settings
 
     var body: some View {
-        ScreenScroll {
-            if !model.hasFullDiskAccess { PermissionBanner() }
-            hero
-            switch model.phase {
-            case .idle: CategoryOverview()
-            case .scanning: scanningList
-            case .review: CleanReview(model: model)
-            case .cleaning: EmptyView()
-            case .done: if let result = model.result { CleanResultView(result: result) }
+        if model.phase == .idle {
+            CleanHome(model: model, analyze: analyze)
+        } else {
+            ScreenScroll {
+                if !model.hasFullDiskAccess { PermissionBanner() }
+                hero
+                switch model.phase {
+                case .idle: EmptyView()
+                case .scanning: scanningList
+                case .review: CleanReview(model: model)
+                case .cleaning: EmptyView()
+                case .done: if let result = model.result { CleanResultView(result: result) }
+                }
             }
         }
     }
@@ -153,32 +158,6 @@ struct CleanView: View {
                 }
             }
             .animation(.spring(response: 0.4), value: model.categories)
-        }
-    }
-}
-
-// MARK: - Aperçu des catégories
-
-private struct CategoryOverview: View {
-    private let columns = [GridItem(.adaptive(minimum: 250), spacing: 14)]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            SectionLabel(text: "Ce que Lemon inspecte")
-            LazyVGrid(columns: columns, spacing: 14) {
-                ForEach(CleanCategory.allCases) { c in
-                    Card(padding: 14) {
-                        HStack(alignment: .top, spacing: 12) {
-                            IconChip(symbol: c.symbol, tint: c.tint)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(c.title).font(.rounded(13, .semibold)).foregroundStyle(Citrus.ink)
-                                Text(c.subtitle).font(.rounded(11.5)).foregroundStyle(Citrus.inkSoft)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                        }
-                    }
-                }
-            }
         }
     }
 }

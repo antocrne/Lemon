@@ -85,8 +85,9 @@ struct LemonApp: App {
                 .environment(settings)
                 .environment(router)
                 .frame(minWidth: 1000, minHeight: 660)
-                .tint(Citrus.leaf)
+                .tint(Agrume.ink)
         }
+        .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1160, height: 780)
         .commands {
             CommandGroup(after: .sidebar) {

@@ -19,6 +19,7 @@
 		71815123E1278AC9630CA037 /* ProcessSampler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77BA0F4244899AA14075EF01 /* ProcessSampler.swift */; };
 		719E72BD1A9C460F1956F1CB /* FileSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B63E9273200B58F88D2133D /* FileSystem.swift */; };
 		74726426B904C879CE123E13 /* BricolageGrotesque-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 027F310DF23992D6FA688012 /* BricolageGrotesque-OFL.txt */; };
+		7B1684864E9E3D274917712B /* CleanHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36F7E9E68C8241078C14D2AB /* CleanHome.swift */; };
 		7EBAFF25297C5596303BF73D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 292C27802C5C6CF0BB0CFE7B /* Assets.xcassets */; };
 		7FB62E6A81E792A2D7DF27C0 /* DoctorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 671744D91AB9F5067FE9B58F /* DoctorView.swift */; };
 		83CA17B545CCAB3275E760FF /* Shell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89C463C54276702F54AE03A7 /* Shell.swift */; };
@@ -54,6 +55,7 @@
 		292C27802C5C6CF0BB0CFE7B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		329E36B44C93A7D61617206B /* LemonApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LemonApp.swift; sourceTree = "<group>"; };
 		35D37E42B6B8DD8FCB6BE674 /* SystemMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemMonitor.swift; sourceTree = "<group>"; };
+		36F7E9E68C8241078C14D2AB /* CleanHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanHome.swift; sourceTree = "<group>"; };
 		377E1A8768A14E535767C065 /* SpeedTestModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTestModel.swift; sourceTree = "<group>"; };
 		3B63E9273200B58F88D2133D /* FileSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileSystem.swift; sourceTree = "<group>"; };
 		4664207D76B18F0D3553859F /* Lemon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lemon.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -261,6 +263,7 @@
 			children = (
 				A1FC83E7722D4838A5804BF5 /* CleanCatalog.swift */,
 				745B2C940580B680E8BE3CD3 /* CleanEngine.swift */,
+				36F7E9E68C8241078C14D2AB /* CleanHome.swift */,
 				52F8A52C5E288B4EA284525A /* CleanModel.swift */,
 				B33D4F194F7FF3785B8AAAF0 /* CleanView.swift */,
 			);
@@ -348,6 +351,7 @@
 				9F33EC7A7C763C8FED29CD30 /* AppsView.swift in Sources */,
 				CDB4C5BA4C1E61F3F3A4866C /* CleanCatalog.swift in Sources */,
 				40BB8A7BC7365AAE3C02CD02 /* CleanEngine.swift in Sources */,
+				7B1684864E9E3D274917712B /* CleanHome.swift in Sources */,
 				F5CFEBF74436E7FD7D546CA3 /* CleanModel.swift in Sources */,
 				A486C68469A02D6813631BD6 /* CleanView.swift in Sources */,
 				B433BD53AFDEFF644087E295 /* Components.swift in Sources */,

@@ -13,28 +13,20 @@ struct RootView: View {
     @State private var speed = SpeedTestModel()
 
     var body: some View {
-        NavigationSplitView {
-            List(selection: Binding<AppSection?>(get: { router.section }, set: { if let s = $0 { router.section = s } })) {
-                ForEach(AppSection.allCases) { section in
-                    SidebarRow(section: section, isSelected: router.section == section, badge: badge(for: section))
-                        .tag(section)
-                }
-            }
-            .listStyle(.sidebar)
-            .safeAreaInset(edge: .top) { BrandHeader() }
-            .safeAreaInset(edge: .bottom) { SidebarFooter() }
-            .navigationSplitViewColumnWidth(min: 220, ideal: 236, max: 280)
-        } detail: {
+        HStack(spacing: 0) {
+            AgrumeSidebar(badge: badge(for:))
             detail
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Citrus.canvas)
-                .navigationTitle(router.section.title)
+                .background(Agrume.paper)
         }
+        .background(Agrume.paper)
+        .ignoresSafeArea(.container, edges: .top)
+        .navigationTitle(router.section.title)
     }
 
     @ViewBuilder private var detail: some View {
         switch router.section {
-        case .clean: CleanView(model: clean)
+        case .clean: CleanView(model: clean, analyze: analyze)
         case .apps: AppsView(model: apps)
         case .optimize: OptimizeView(model: optimize)
         case .analyze: AnalyzeView(model: analyze)
@@ -44,77 +36,93 @@ struct RootView: View {
         }
     }
 
-    private func badge(for section: AppSection) -> String? {
+    private func badge(for section: AppSection) -> SidebarBadge? {
         switch section {
-        case .clean: clean.phase == .review ? Fmt.bytes(clean.totalFound) : nil
-        case .status: Fmt.percent(monitor.cpu)
-        case .speed: speed.isRunning ? "…" : speed.last.map { Fmt.bitrate($0.download) }
-        case .doctor: doctor.issues.isEmpty ? nil : "\(doctor.issues.count)"
+        case .clean: clean.phase == .review ? SidebarBadge(Fmt.bytes(clean.totalFound)) : nil
+        case .status: SidebarBadge(Fmt.percent(monitor.cpu))
+        case .speed: speed.isRunning ? SidebarBadge("…") : speed.last.map { SidebarBadge(Fmt.bitrate($0.download)) }
+        case .doctor: doctor.issues.isEmpty ? nil : SidebarBadge("\(doctor.issues.count)", alert: true)
         default: nil
         }
     }
 }
 
-private struct SidebarRow: View {
-    let section: AppSection
-    let isSelected: Bool
-    let badge: String?
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: section.symbol)
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(section.tint.deep)
-                .frame(width: 24, height: 24)
-                .background(RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .fill(section.tint.opacity(isSelected ? 0.6 : 0.25)))
-            Text(section.title).font(.rounded(13.5, .medium))
-            Spacer()
-            if let badge {
-                Text(badge).font(.rounded(10.5, .semibold)).monospacedDigit().foregroundStyle(.secondary)
-            }
-        }
-        .padding(.vertical, 3)
-    }
+struct SidebarBadge {
+    let text: String
+    var alert = false
+    init(_ text: String, alert: Bool = false) { self.text = text; self.alert = alert }
 }
 
-private struct BrandHeader: View {
-    var body: some View {
-        HStack(spacing: 10) {
-            SliceGauge(progress: 1, segments: 8).frame(width: 30, height: 30)
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Lemon").font(.rounded(18, .bold)).foregroundStyle(Citrus.ink)
-                Text("Pressé, propre, rapide").font(.rounded(10.5)).foregroundStyle(Citrus.inkSoft)
-            }
-            Spacer()
-        }
-        .padding(.horizontal, 16)
-        .padding(.top, 6)
-        .padding(.bottom, 10)
-    }
-}
+// MARK: - Barre latérale Agrume
 
-private struct SidebarFooter: View {
-    @Environment(SystemMonitor.self) private var monitor
-    @Environment(LemonSettings.self) private var settings
+/// Référence : « Composant · barre latérale Agrume ». 200 pt, filet à droite,
+/// logo « lemon. », point jaune sur l'élément actif, devise en pied.
+private struct AgrumeSidebar: View {
+    @Environment(Router.self) private var router
+    let badge: (AppSection) -> SidebarBadge?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 10) {
-                MiniSlice(value: monitor.disk.usedFraction, tint: loadTint(monitor.disk.usedFraction), size: 30)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("\(Fmt.bytes(monitor.disk.available)) libres").font(.rounded(12, .semibold)).foregroundStyle(Citrus.ink)
-                    Text("sur \(Fmt.bytes(monitor.disk.total))").font(.rounded(10.5)).foregroundStyle(Citrus.inkSoft)
+        VStack(alignment: .leading, spacing: 0) {
+            // Les feux de la fenêtre occupent les 30 premiers points (titre masqué).
+            Wordmark()
+                .padding(.top, 60)
+                .padding(.bottom, 28)
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(AppSection.allCases) { section in
+                    SidebarItem(section: section,
+                                isActive: router.section == section,
+                                badge: badge(section)) { router.section = section }
                 }
             }
-            if settings.totalCleaned > 0 {
-                Label("\(Fmt.bytes(settings.totalCleaned)) pressés", systemImage: "drop.fill")
-                    .font(.rounded(11, .medium)).foregroundStyle(Citrus.leafDeep)
-            }
+            Spacer(minLength: 16)
+            Text("Pressé, propre, rapide.")
+                .font(.ui(12))
+                .foregroundStyle(Agrume.inkMuted)
+                .padding(.bottom, 18)
         }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Citrus.cardAlt.opacity(0.8)))
-        .padding(10)
+        .padding(.horizontal, 20)
+        .frame(width: Agrume.sidebarWidth, alignment: .leading)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .background(Agrume.paper)
+        .overlay(alignment: .trailing) { Agrume.line.frame(width: 1) }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Navigation principale")
+    }
+}
+
+private struct SidebarItem: View {
+    let section: AppSection
+    let isActive: Bool
+    let badge: SidebarBadge?
+    let action: () -> Void
+    @State private var hovering = false
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                if isActive {
+                    Circle().fill(Agrume.juice).frame(width: 8, height: 8)
+                }
+                Text(section.title)
+                    .font(.ui(14, isActive ? .semibold : .regular))
+                    .foregroundStyle(isActive || hovering ? Agrume.ink : Agrume.inkSoft)
+                    .lineLimit(1)
+                Spacer(minLength: 4)
+                if let badge {
+                    Text(badge.text)
+                        .font(.ui(12, .semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(badge.alert ? Agrume.amber : Agrume.inkMuted)
+                        .lineLimit(1)
+                }
+            }
+            .padding(.leading, isActive ? 0 : 18)
+            .frame(height: 36)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
+        .accessibilityAddTraits(isActive ? .isSelected : [])
+        .accessibilityValue(badge?.text ?? "")
     }
 }
