@@ -138,89 +138,95 @@ struct DoctorView: View {
     @Environment(Router.self) private var router
 
     var body: some View {
-        ScreenScroll {
-            HeroPanel {
-                HStack(spacing: 24) {
-                    SliceGauge(progress: score, tint: score > 0.8 ? Citrus.leaf : Citrus.orange, spinning: model.loading)
-                        .frame(width: 110, height: 110)
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("BILAN DE SANTÉ").font(.rounded(12, .bold)).tracking(1).foregroundStyle(Citrus.leafDeep)
-                        Text(model.loading ? "Auscultation…" : (model.issues.isEmpty ? "Tout est au vert" : Fmt.plural(model.issues.count, "point à surveiller", "points à surveiller")))
-                            .font(.rounded(28, .bold)).foregroundStyle(Citrus.ink)
-                        Text("Un instantané de votre Mac et de Lemon, à partager si vous signalez un problème.")
-                            .font(.rounded(14)).foregroundStyle(Citrus.inkSoft)
-                        HStack(spacing: 10) {
-                            Button { model.refresh(monitor: monitor) } label: { Label("Actualiser", systemImage: "arrow.clockwise") }
-                                .buttonStyle(.zest)
-                            Button {
-                                FileRemover.copyPath(model.report)
-                                model.copied = true
-                                Task { try? await Task.sleep(for: .seconds(2)); model.copied = false }
-                            } label: { Label(model.copied ? "Copié !" : "Copier le rapport", systemImage: model.copied ? "checkmark" : "doc.on.doc") }
-                                .buttonStyle(.peel)
-                        }
-                        .padding(.top, 6)
-                    }
-                    Spacer()
+        AgrumeScreen {
+            ScreenHeader(eyebrow: "Bilan de santé · \(monitor.machine.hostName)",
+                         title: headline, actionsBelow: true) {
+                Button("Actualiser") { model.refresh(monitor: monitor) }
+                    .buttonStyle(.agrume(.secondary))
+                    .disabled(model.loading)
+                Button(model.copied ? "Copié !" : "Copier le rapport") {
+                    FileRemover.copyPath(model.report)
+                    model.copied = true
+                    Task { try? await Task.sleep(for: .seconds(2)); model.copied = false }
                 }
+                .buttonStyle(.agrume(.primary))
             }
 
             if !model.issues.isEmpty {
-                Card {
-                    VStack(alignment: .leading, spacing: 12) {
-                        SectionLabel(text: "Problèmes détectés")
-                        ForEach(model.issues) { issue in
-                            HStack(alignment: .top, spacing: 10) {
-                                levelIcon(issue.level)
-                                Text(issue.text).font(.rounded(13)).foregroundStyle(Citrus.ink).fixedSize(horizontal: false, vertical: true)
-                                Spacer()
-                                if let s = issue.section {
-                                    Button("Aller à \(s.title)") { router.section = s }.buttonStyle(.zest(.secondary, compact: true))
-                                } else if issue.opensFullDiskAccess {
-                                    Button("Ouvrir Réglages") { Permissions.openFullDiskAccessSettings() }.buttonStyle(.zest(.secondary, compact: true))
-                                }
+                VStack(spacing: 0) {
+                    ForEach(Array(model.issues.enumerated()), id: \.element.id) { index, issue in
+                        HStack(spacing: 16) {
+                            Text("\(index + 1)")
+                                .font(.display(.numeral))
+                                .foregroundStyle(issue.level == .bad ? Agrume.danger : Agrume.amberNumeral)
+                                .frame(width: 24, alignment: .leading)
+                            Text(issue.text).font(.ui(15)).foregroundStyle(Agrume.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .padding(.vertical, 10)
+                            Spacer(minLength: 8)
+                            if let s = issue.section {
+                                Button("Aller à \(s.title)") { router.section = s }.buttonStyle(.agrume(.tonal, .mini))
+                            } else if issue.opensFullDiskAccess {
+                                Button("Ouvrir Réglages") { Permissions.openFullDiskAccessSettings() }.buttonStyle(.agrume(.tonal, .mini))
                             }
                         }
+                        .frame(minHeight: 58)
+                        .overlay(alignment: .bottom) { Hairline() }
                     }
                 }
+                .overlay(alignment: .top) { Hairline() }
+                .padding(.top, 28)
             }
 
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 380), spacing: 16, alignment: .top)], alignment: .leading, spacing: 16) {
-                ForEach(model.sections, id: \.title) { section in
-                    Card {
-                        VStack(alignment: .leading, spacing: 10) {
-                            SectionLabel(text: section.title)
-                            ForEach(section.rows) { row in
-                                HStack(spacing: 8) {
-                                    levelIcon(row.level)
-                                    Text(row.label).font(.rounded(12.5)).foregroundStyle(Citrus.inkSoft)
-                                    Spacer()
-                                    Text(row.value).font(.rounded(12.5, .semibold)).foregroundStyle(Citrus.ink)
-                                        .multilineTextAlignment(.trailing).textSelection(.enabled)
-                                        .fixedSize(horizontal: false, vertical: true)
+            Grid(alignment: .topLeading, horizontalSpacing: 32) {
+                GridRow {
+                    ForEach(columns, id: \.title) { column in
+                        VStack(alignment: .leading, spacing: 0) {
+                            SectionTitle(text: column.title) {
+                                if column.title == "Sécurité" && column.rows.allSatisfy({ $0.level == .ok }) {
+                                    Text("tout est actif").font(.ui(12, .semibold)).foregroundStyle(Agrume.leaf)
                                 }
                             }
+                            .padding(.bottom, 2)
+                            ForEach(column.rows) { row in
+                                KeyValueRow(label: row.label, value: row.value, valueColor: color(for: row))
+                                    .textSelection(.enabled)
+                            }
                         }
+                        .frame(maxWidth: .infinity, alignment: .topLeading)
                     }
                 }
             }
+            .padding(.top, 28)
         }
         .onAppear { if model.lastRun == nil { model.refresh(monitor: monitor) } }
     }
 
-    private var score: Double {
-        guard !model.sections.isEmpty else { return 0.3 }
-        let bad = model.issues.filter { $0.level == .bad }.count
-        let warn = model.issues.filter { $0.level == .warn }.count
-        return max(0.1, 1 - Double(bad) * 0.3 - Double(warn) * 0.12)
+    private var headline: String {
+        if model.loading && model.sections.isEmpty { return "Auscultation…" }
+        return model.issues.isEmpty ? "Tout est au vert." : "\(Fmt.plural(model.issues.count, "point")) à surveiller."
     }
 
-    @ViewBuilder private func levelIcon(_ level: DoctorRow.Level) -> some View {
-        switch level {
-        case .ok: Image(systemName: "checkmark.circle.fill").foregroundStyle(Citrus.leaf)
-        case .warn: Image(systemName: "exclamationmark.circle.fill").foregroundStyle(Citrus.orange)
-        case .bad: Image(systemName: "xmark.octagon.fill").foregroundStyle(Citrus.bloodOrange)
-        case .info: Image(systemName: "info.circle").foregroundStyle(Citrus.inkFaint)
+    /// Trois colonnes comme la maquette : Système, Sécurité (+ permissions), Lemon.
+    private var columns: [(title: String, rows: [DoctorRow])] {
+        var system: [DoctorRow] = [], security: [DoctorRow] = [], lemon: [DoctorRow] = []
+        for s in model.sections {
+            switch s.title {
+            case "Système": system += s.rows
+            case "Sécurité", "Permissions": security += s.rows
+            default: lemon += s.rows
+            }
+        }
+        return [("Système", system), ("Sécurité", security), ("Lemon", lemon)].filter { !$0.rows.isEmpty }
+    }
+
+    private func color(for row: DoctorRow) -> Color {
+        if row.label == "Pressé au total" { return Agrume.leaf }
+        switch row.level {
+        case .bad: return Agrume.danger
+        case .warn: return Agrume.amberValue
+        default: return Agrume.ink
         }
     }
+
 }
