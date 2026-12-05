@@ -74,6 +74,10 @@ struct LemonApp: App {
     @State private var settings = LemonSettings.shared
     @State private var router = Router.shared
 
+    init() {
+        DisplayFont.register()
+    }
+
     var body: some Scene {
         Window("Lemon", id: "main") {
             RootView()
