@@ -28,6 +28,8 @@ private struct GeneralSettings: View {
                 Toggle("Afficher Lemon dans la barre des menus", isOn: $settings.showMenuBar)
                 Toggle("Afficher l'utilisation du processeur", isOn: $settings.menuBarShowsCPU)
                     .disabled(!settings.showMenuBar)
+                Toggle("Afficher la température du processeur", isOn: $settings.menuBarShowsTemperature)
+                    .disabled(!settings.showMenuBar)
             }
             Section("Outils rapides") {
                 Picker("Durée d'essuyage de l'écran", selection: $settings.cleanScreenSeconds) {
@@ -106,7 +108,37 @@ private struct PermissionSettings: View {
                 Text("Les tâches marquées d’un cadenas (cache DNS, purge mémoire, éléments système d'une app) demandent votre mot de passe via la fenêtre standard de macOS, une seule fois par lot.")
                     .font(.callout).foregroundStyle(.secondary)
             } header: { Text("Droits administrateur") }
+            if FanController.shared.isSupported {
+                FanHelperSettings()
+            }
         }
         .formStyle(.grouped)
+    }
+}
+
+private struct FanHelperSettings: View {
+    @State private var fans = FanController.shared
+    @State private var working = false
+
+    var body: some View {
+        Section {
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Assistant ventilateurs")
+                    Text(fans.helperInstalled
+                         ? "Installé. Il ne force les ventilateurs que pendant que Lemon est ouvert, et rend la main à macOS en veille ou à la fermeture."
+                         : "Non installé. Il sera proposé au premier réglage manuel des ventilateurs.")
+                        .font(.callout).foregroundStyle(.secondary)
+                }
+                Spacer()
+                if fans.helperInstalled {
+                    Button("Désinstaller") {
+                        working = true
+                        Task { await fans.uninstallHelper(); working = false }
+                    }
+                    .disabled(working)
+                }
+            }
+        } header: { Text("Ventilateurs") }
     }
 }

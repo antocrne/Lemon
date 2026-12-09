@@ -9,7 +9,9 @@
 /* Begin PBXBuildFile section */
 		022E356DC090425F1894A53F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59263F8876BAF9B5D4A0FC9A /* SettingsView.swift */; };
 		03FD11C617A18FA618F1DD0F /* SystemMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35D37E42B6B8DD8FCB6BE674 /* SystemMonitor.swift */; };
+		10FC5D2B014B401A85EC13C1 /* FanProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC33C8CBA28BCBB8D998B6F /* FanProtocol.swift */; };
 		1F8ABDB135F49984B69698A4 /* AnalyzeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA5B57D5ECE26AA173C5DBCF /* AnalyzeModel.swift */; };
+		2B23E4225962CD0B90210601 /* FanViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57A999B242BCD51F245CC2E9 /* FanViews.swift */; };
 		2C833494F425BB6E64099504 /* Agrume.swift in Sources */ = {isa = PBXBuildFile; fileRef = D53BC1580083B66F02A0558F /* Agrume.swift */; };
 		3D46E2C3141AB3DD9655B7F4 /* SliceGauge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CAF6D2F98A8788361845E7D /* SliceGauge.swift */; };
 		40BB8A7BC7365AAE3C02CD02 /* CleanEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 745B2C940580B680E8BE3CD3 /* CleanEngine.swift */; };
@@ -23,8 +25,10 @@
 		7EBAFF25297C5596303BF73D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 292C27802C5C6CF0BB0CFE7B /* Assets.xcassets */; };
 		7FB62E6A81E792A2D7DF27C0 /* DoctorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 671744D91AB9F5067FE9B58F /* DoctorView.swift */; };
 		83CA17B545CCAB3275E760FF /* Shell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89C463C54276702F54AE03A7 /* Shell.swift */; };
+		86451C5BC08E1CCD84A19752 /* LemonFanHelper in Embed Dependencies */ = {isa = PBXBuildFile; fileRef = 99E12D11704E63776FECDC85 /* LemonFanHelper */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8A78412243078AB594317741 /* OptimizeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5A90AD33A12DE4E82BBD2B5 /* OptimizeModel.swift */; };
 		92CEDE9511AA29BCEB6DEB77 /* BricolageGrotesque.ttf in Resources */ = {isa = PBXBuildFile; fileRef = ABC0D3A562DA75F2F19A2334 /* BricolageGrotesque.ttf */; };
+		94EE13A99B94B8C8064C4994 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45B0DCFA95C10EF69DF1CDAB /* main.swift */; };
 		9BBA331FC9CA12C37011FC8C /* AnalyzeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2D33B83203697E847DC41AB /* AnalyzeView.swift */; };
 		9EE19D40037EA6D4C15B4E92 /* MenuBarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCB54811D923D2E65ACD262E /* MenuBarPanel.swift */; };
 		9F33EC7A7C763C8FED29CD30 /* AppsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17AD8D02AEC1A7398C0384B8 /* AppsView.swift */; };
@@ -32,9 +36,11 @@
 		A4F6E0C8855F69DFC7D46DF4 /* SystemMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A405780590A7264FB77CA29 /* SystemMetrics.swift */; };
 		A8305F65DA1D56F546244B7F /* SpeedTestModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 377E1A8768A14E535767C065 /* SpeedTestModel.swift */; };
 		AE9138F47B338A525F647365 /* SpeedTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE567574C39E9F9E50C05617 /* SpeedTestView.swift */; };
+		B1266B5891881B96C027FFD5 /* SMC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85B1F65FB0E4850E10141EC4 /* SMC.swift */; };
 		B433BD53AFDEFF644087E295 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D17E3FFAF0A25578C3E6E8F /* Components.swift */; };
 		BD858C9E8DFDD32816742C40 /* StartupItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC77946EF9334321A178730 /* StartupItems.swift */; };
 		CB48902D0022C5232E6C6A4B /* OptimizeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76DFC46E734E24B400C685F8 /* OptimizeView.swift */; };
+		CDA0675E7E92F78F1D60943B /* SMC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85B1F65FB0E4850E10141EC4 /* SMC.swift */; };
 		CDB4C5BA4C1E61F3F3A4866C /* CleanCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1FC83E7722D4838A5804BF5 /* CleanCatalog.swift */; };
 		D1A4CA2BDD03A2FC35D386F6 /* DiskScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AFE4BD05EF939A68F4A7E33 /* DiskScanner.swift */; };
 		D33B7C9A3DAFC907224FDC8D /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 572966FAB3F844BBFBBADFC9 /* Theme.swift */; };
@@ -42,9 +48,35 @@
 		E0DC75C4C2190FDFE3366CA5 /* AppsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CAE4449FA5D129856E14EBF /* AppsModel.swift */; };
 		E2ED3F5E131514DCC65FDE52 /* LemonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 329E36B44C93A7D61617206B /* LemonApp.swift */; };
 		E6674C96ABA9BC6E5256C805 /* AppInventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B50FFC97AA4FFDB7D1D9295C /* AppInventory.swift */; };
+		F2EB51228564A33B3070FFF6 /* FanController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 574C9AA03A380CE529670E8C /* FanController.swift */; };
 		F5CFEBF74436E7FD7D546CA3 /* CleanModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F8A52C5E288B4EA284525A /* CleanModel.swift */; };
+		F6EEB5A1ADE9805FB4496728 /* FanProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC33C8CBA28BCBB8D998B6F /* FanProtocol.swift */; };
 		F7AA9B857D8698346983DD1C /* QuickTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8E9D5130B2C2354F840E25 /* QuickTools.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		87DF624FD767340A14A96B70 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8A628B80DB0448D75AC0F591 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DEFAA68BBF8B8680B72B4007;
+			remoteInfo = LemonFanHelper;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A0A7B816446673F234FA7E5A /* Embed Dependencies */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Library/LaunchServices;
+			dstSubfolderSpec = 1;
+			files = (
+				86451C5BC08E1CCD84A19752 /* LemonFanHelper in Embed Dependencies */,
+			);
+			name = "Embed Dependencies";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		027F310DF23992D6FA688012 /* BricolageGrotesque-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "BricolageGrotesque-OFL.txt"; sourceTree = "<group>"; };
@@ -58,10 +90,14 @@
 		36F7E9E68C8241078C14D2AB /* CleanHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanHome.swift; sourceTree = "<group>"; };
 		377E1A8768A14E535767C065 /* SpeedTestModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTestModel.swift; sourceTree = "<group>"; };
 		3B63E9273200B58F88D2133D /* FileSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileSystem.swift; sourceTree = "<group>"; };
+		45B0DCFA95C10EF69DF1CDAB /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		4664207D76B18F0D3553859F /* Lemon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Lemon.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		47929FA44FFC9B835C98FEC2 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		4CC33C8CBA28BCBB8D998B6F /* FanProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanProtocol.swift; sourceTree = "<group>"; };
 		52F8A52C5E288B4EA284525A /* CleanModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanModel.swift; sourceTree = "<group>"; };
 		572966FAB3F844BBFBBADFC9 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		574C9AA03A380CE529670E8C /* FanController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanController.swift; sourceTree = "<group>"; };
+		57A999B242BCD51F245CC2E9 /* FanViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FanViews.swift; sourceTree = "<group>"; };
 		59263F8876BAF9B5D4A0FC9A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		671744D91AB9F5067FE9B58F /* DoctorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoctorView.swift; sourceTree = "<group>"; };
 		6B8E9D5130B2C2354F840E25 /* QuickTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickTools.swift; sourceTree = "<group>"; };
@@ -70,9 +106,11 @@
 		745B2C940580B680E8BE3CD3 /* CleanEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanEngine.swift; sourceTree = "<group>"; };
 		76DFC46E734E24B400C685F8 /* OptimizeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptimizeView.swift; sourceTree = "<group>"; };
 		77BA0F4244899AA14075EF01 /* ProcessSampler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessSampler.swift; sourceTree = "<group>"; };
+		85B1F65FB0E4850E10141EC4 /* SMC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMC.swift; sourceTree = "<group>"; };
 		89C463C54276702F54AE03A7 /* Shell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shell.swift; sourceTree = "<group>"; };
 		8CAF6D2F98A8788361845E7D /* SliceGauge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SliceGauge.swift; sourceTree = "<group>"; };
 		8D17E3FFAF0A25578C3E6E8F /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		99E12D11704E63776FECDC85 /* LemonFanHelper */ = {isa = PBXFileReference; includeInIndex = 0; path = LemonFanHelper; sourceTree = BUILT_PRODUCTS_DIR; };
 		9F24E98D8C5BA376EB2BF6E8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A1FC83E7722D4838A5804BF5 /* CleanCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CleanCatalog.swift; sourceTree = "<group>"; };
 		ABC0D3A562DA75F2F19A2334 /* BricolageGrotesque.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = BricolageGrotesque.ttf; sourceTree = "<group>"; };
@@ -151,9 +189,18 @@
 		423CB9AF61E0BD803A021DE2 = {
 			isa = PBXGroup;
 			children = (
+				458CA4810525B80397E7F499 /* FanHelper */,
 				DBB7A31B8CF6A385F367BA05 /* Lemon */,
 				C230E45B00110037A3DDAAF8 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		458CA4810525B80397E7F499 /* FanHelper */ = {
+			isa = PBXGroup;
+			children = (
+				45B0DCFA95C10EF69DF1CDAB /* main.swift */,
+			);
+			path = FanHelper;
 			sourceTree = "<group>";
 		};
 		67EB34252B606E77D1493ED5 /* Features */ = {
@@ -163,6 +210,7 @@
 				87D6400CE945C01D1407C360 /* Apps */,
 				F884D849685E7707EB8D6BD6 /* Clean */,
 				9D490191773715926CEA0EB3 /* Doctor */,
+				C5462AB78D36DC025B0F4CCB /* Fans */,
 				B1A659DA27C2C59C8392A56D /* MenuBar */,
 				ED23EB02077A0603428FDCB6 /* Optimize */,
 				CB060B6698E80E4D8D10BCFD /* Settings */,
@@ -175,9 +223,11 @@
 		74436A8B40C2A9047E066B10 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				4CC33C8CBA28BCBB8D998B6F /* FanProtocol.swift */,
 				3B63E9273200B58F88D2133D /* FileSystem.swift */,
 				052C463C2DE17D7FD4BA32B1 /* LemonSettings.swift */,
 				89C463C54276702F54AE03A7 /* Shell.swift */,
+				85B1F65FB0E4850E10141EC4 /* SMC.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -214,8 +264,18 @@
 			isa = PBXGroup;
 			children = (
 				4664207D76B18F0D3553859F /* Lemon.app */,
+				99E12D11704E63776FECDC85 /* LemonFanHelper */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		C5462AB78D36DC025B0F4CCB /* Fans */ = {
+			isa = PBXGroup;
+			children = (
+				574C9AA03A380CE529670E8C /* FanController.swift */,
+				57A999B242BCD51F245CC2E9 /* FanViews.swift */,
+			);
+			path = Fans;
 			sourceTree = "<group>";
 		};
 		CB060B6698E80E4D8D10BCFD /* Settings */ = {
@@ -279,10 +339,12 @@
 			buildPhases = (
 				5CCC94B2145AA24E4D638BE9 /* Sources */,
 				4634932F7BAF9624FBBD8EA0 /* Resources */,
+				A0A7B816446673F234FA7E5A /* Embed Dependencies */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				93063260D80B52F25B9CFD50 /* PBXTargetDependency */,
 			);
 			name = Lemon;
 			packageProductDependencies = (
@@ -290,6 +352,23 @@
 			productName = Lemon;
 			productReference = 4664207D76B18F0D3553859F /* Lemon.app */;
 			productType = "com.apple.product-type.application";
+		};
+		DEFAA68BBF8B8680B72B4007 /* LemonFanHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DCB37B0ED612F77B2137794D /* Build configuration list for PBXNativeTarget "LemonFanHelper" */;
+			buildPhases = (
+				3B4DFBB7591E80117B61EFF8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LemonFanHelper;
+			packageProductDependencies = (
+			);
+			productName = LemonFanHelper;
+			productReference = 99E12D11704E63776FECDC85 /* LemonFanHelper */;
+			productType = "com.apple.product-type.tool";
 		};
 /* End PBXNativeTarget section */
 
@@ -301,6 +380,10 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					4D0D133DCBB85F2469CB0AA2 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					DEFAA68BBF8B8680B72B4007 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Manual;
 					};
@@ -321,6 +404,7 @@
 			projectRoot = "";
 			targets = (
 				4D0D133DCBB85F2469CB0AA2 /* Lemon */,
+				DEFAA68BBF8B8680B72B4007 /* LemonFanHelper */,
 			);
 		};
 /* End PBXProject section */
@@ -339,6 +423,16 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		3B4DFBB7591E80117B61EFF8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F6EEB5A1ADE9805FB4496728 /* FanProtocol.swift in Sources */,
+				B1266B5891881B96C027FFD5 /* SMC.swift in Sources */,
+				94EE13A99B94B8C8064C4994 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5CCC94B2145AA24E4D638BE9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -357,6 +451,9 @@
 				B433BD53AFDEFF644087E295 /* Components.swift in Sources */,
 				D1A4CA2BDD03A2FC35D386F6 /* DiskScanner.swift in Sources */,
 				7FB62E6A81E792A2D7DF27C0 /* DoctorView.swift in Sources */,
+				F2EB51228564A33B3070FFF6 /* FanController.swift in Sources */,
+				10FC5D2B014B401A85EC13C1 /* FanProtocol.swift in Sources */,
+				2B23E4225962CD0B90210601 /* FanViews.swift in Sources */,
 				719E72BD1A9C460F1956F1CB /* FileSystem.swift in Sources */,
 				E2ED3F5E131514DCC65FDE52 /* LemonApp.swift in Sources */,
 				6D209B10501A257E4BFCBBD6 /* LemonSettings.swift in Sources */,
@@ -367,6 +464,7 @@
 				71815123E1278AC9630CA037 /* ProcessSampler.swift in Sources */,
 				F7AA9B857D8698346983DD1C /* QuickTools.swift in Sources */,
 				DF4F7E427CA1BD1E8F5F38EF /* RootView.swift in Sources */,
+				CDA0675E7E92F78F1D60943B /* SMC.swift in Sources */,
 				022E356DC090425F1894A53F /* SettingsView.swift in Sources */,
 				83CA17B545CCAB3275E760FF /* Shell.swift in Sources */,
 				3D46E2C3141AB3DD9655B7F4 /* SliceGauge.swift in Sources */,
@@ -381,6 +479,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		93063260D80B52F25B9CFD50 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DEFAA68BBF8B8680B72B4007 /* LemonFanHelper */;
+			targetProxy = 87DF624FD767340A14A96B70 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0837C36803D959AD0D42EC4C /* Release */ = {
@@ -479,7 +585,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -492,7 +598,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -502,6 +608,29 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
+		};
+		8CC670EAC9E20D76B2765C1A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"-framework",
+					IOKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.antoine.Lemon.FanHelper;
+				PRODUCT_NAME = com.antoine.Lemon.FanHelper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
 		};
 		AB430FFF9E9166D99E1D2CE8 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -537,7 +666,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -556,7 +685,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -568,6 +697,29 @@
 			};
 			name = Debug;
 		};
+		DE6C5F831C9926329DDE9B0F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"-framework",
+					IOKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.antoine.Lemon.FanHelper;
+				PRODUCT_NAME = com.antoine.Lemon.FanHelper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -576,6 +728,15 @@
 			buildConfigurations = (
 				273B5AC8CFE0DAD267113970 /* Debug */,
 				0837C36803D959AD0D42EC4C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DCB37B0ED612F77B2137794D /* Build configuration list for PBXNativeTarget "LemonFanHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CC670EAC9E20D76B2765C1A /* Debug */,
+				DE6C5F831C9926329DDE9B0F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

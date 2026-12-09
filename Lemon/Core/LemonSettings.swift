@@ -16,6 +16,9 @@ final class LemonSettings {
     var menuBarShowsCPU: Bool {
         didSet { defaults.set(menuBarShowsCPU, forKey: "menuBarShowsCPU") }
     }
+    var menuBarShowsTemperature: Bool {
+        didSet { defaults.set(menuBarShowsTemperature, forKey: "menuBarShowsTemperature") }
+    }
     var protectedPaths: [String] {
         didSet { defaults.set(protectedPaths, forKey: "protectedPaths") }
     }
@@ -50,6 +53,7 @@ final class LemonSettings {
         removalMode = RemovalMode(rawValue: defaults.string(forKey: "removalMode") ?? "") ?? .trash
         showMenuBar = defaults.object(forKey: "showMenuBar") as? Bool ?? true
         menuBarShowsCPU = defaults.object(forKey: "menuBarShowsCPU") as? Bool ?? true
+        menuBarShowsTemperature = defaults.bool(forKey: "menuBarShowsTemperature")
         protectedPaths = defaults.stringArray(forKey: "protectedPaths") ?? []
         cleanScreenSeconds = defaults.object(forKey: "cleanScreenSeconds") as? Int ?? 60
         totalCleaned = (defaults.object(forKey: "totalCleaned") as? NSNumber)?.int64Value ?? 0

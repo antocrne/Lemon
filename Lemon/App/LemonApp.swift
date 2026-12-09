@@ -50,6 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         MainActor.assumeIsolated {
             KeepAwake.shared.stop()
+            FanController.shared.releaseOnQuit()
             CleanScreenController.shared.stop()
         }
     }

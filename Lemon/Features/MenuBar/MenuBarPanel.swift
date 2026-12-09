@@ -37,6 +37,9 @@ struct MenuBarLabel: View {
             if settings.menuBarShowsCPU {
                 Text("\(Int((monitor.cpu * 100).rounded())) %").monospacedDigit()
             }
+            if settings.menuBarShowsTemperature, let t = monitor.thermal.cpu {
+                Text(Fmt.temperature(t)).monospacedDigit()
+            }
         }
     }
 }
@@ -77,6 +80,10 @@ struct MenuBarPanel: View {
             .font(.ui(12, .medium))
             .monospacedDigit()
             .foregroundStyle(Agrume.ink)
+
+            if FanController.shared.isSupported || !monitor.thermal.isEmpty {
+                FanMenuRow(thermal: monitor.thermal)
+            }
 
             VStack(alignment: .leading, spacing: 0) {
                 Text("Ce qui travaille").font(.display(size: 15, weight: 700)).foregroundStyle(Agrume.ink)
