@@ -38,6 +38,10 @@ enum Fmt {
         "\(Int((fraction * 100).rounded())) %"
     }
 
+    static func temperature(_ celsius: Double) -> String {
+        "\(Int(celsius.rounded())) °C"
+    }
+
     static func relative(_ date: Date) -> String {
         let f = RelativeDateTimeFormatter()
         f.locale = Locale(identifier: "fr_FR")

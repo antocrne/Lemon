@@ -24,6 +24,7 @@ final class SystemMonitor {
     var uptime: TimeInterval = 0
     var load: [Double] = [0, 0, 0]
     var processes: [ProcessRow] = []
+    var thermal = ThermalSnapshot()
     let machine = MachineInfo.current
 
     @ObservationIgnored private var previousTicks: [Probe.CoreTicks] = []
@@ -69,6 +70,11 @@ final class SystemMonitor {
             uptime = Probe.uptime()
         }
         load = Probe.loadAverage()
+        FanController.shared.sample()
+        Task { @MainActor [weak self] in
+            let reading = await Task.detached(priority: .utility) { ThermalProbe.read() }.value
+            if self?.thermal != reading { self?.thermal = reading }
+        }
         if processDemand > 0 { sampleProcesses() }
     }
 

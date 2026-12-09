@@ -42,6 +42,13 @@ struct StatusView: View {
                     }
                     KeyValueRow(label: "Charge moyenne", value: monitor.load.map { String(format: "%.1f", $0) }.joined(separator: " · "),
                                 height: 36, fontSize: 14, divider: true)
+                    if !monitor.thermal.isEmpty {
+                        ThermalPanel(thermal: monitor.thermal, batteryFallback: monitor.battery?.temperature)
+                            .padding(.top, 28)
+                    }
+                    if FanController.shared.isSupported {
+                        FanPanel().padding(.top, 28)
+                    }
                 }
                 .frame(width: 260)
             }
@@ -58,13 +65,16 @@ struct StatusView: View {
 
     private var headline: String {
         let pressure = monitor.memory.pressureLevel
+        if let t = monitor.thermal.cpu, t >= ThermalLevel.hot { return "Le Mac chauffe." }
         if monitor.cpu > 0.85 || pressure >= 4 { return "Le Mac force." }
         if monitor.cpu > 0.6 || pressure >= 2 { return "Le Mac travaille." }
         return "Le Mac respire."
     }
 
     private var subline: String {
-        var text = "Processeur à \(Fmt.percent(monitor.cpu)), pression mémoire \(monitor.memory.pressureLabel.lowercased())."
+        var text = "Processeur à \(Fmt.percent(monitor.cpu))"
+        if let t = monitor.thermal.cpu { text += " et \(Fmt.temperature(t))" }
+        text += ", pression mémoire \(monitor.memory.pressureLabel.lowercased())."
         if batteryIsLow, let b = monitor.battery {
             text += " Pensez à brancher : batterie à \(Fmt.percent(b.level))."
         }

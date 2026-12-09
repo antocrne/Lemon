@@ -7,14 +7,23 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1.0"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "1.2.0"
+    CURRENT_PROJECT_VERSION: "3"
 targets:
   Lemon:
     type: application
     platform: macOS
     sources:
       - path: Lemon
+    dependencies:
+      # L'assistant root est embarqué dans Lemon.app/Contents/Library/LaunchServices.
+      - target: LemonFanHelper
+        embed: true
+        link: false
+        codeSign: false
+        copy:
+          destination: wrapper
+          subpath: Contents/Library/LaunchServices
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.antoine.Lemon
@@ -30,3 +39,20 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         COMBINE_HIDPI_IMAGES: YES
         OTHER_LDFLAGS: ["-framework", "IOKit", "-framework", "CoreWLAN", "-framework", "ServiceManagement"]
+  LemonFanHelper:
+    type: tool
+    platform: macOS
+    sources:
+      - path: FanHelper
+      - path: Lemon/Core/SMC.swift
+      - path: Lemon/Core/FanProtocol.swift
+    settings:
+      base:
+        PRODUCT_NAME: com.antoine.Lemon.FanHelper
+        PRODUCT_BUNDLE_IDENTIFIER: com.antoine.Lemon.FanHelper
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+        ENABLE_HARDENED_RUNTIME: NO
+        SKIP_INSTALL: YES
+        OTHER_LDFLAGS: ["-framework", "IOKit"]
