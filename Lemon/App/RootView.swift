@@ -5,12 +5,13 @@ struct RootView: View {
     @Environment(SystemMonitor.self) private var monitor
     @Environment(LemonSettings.self) private var settings
 
-    @State private var clean = CleanModel()
-    @State private var apps = AppsModel()
-    @State private var optimize = OptimizeModel()
-    @State private var analyze = AnalyzeModel()
-    @State private var doctor = DoctorModel()
-    @State private var speed = SpeedTestModel()
+    // Modèles partagés avec la fenêtre Citron : un scan lancé d'un côté se retrouve de l'autre.
+    private let clean = LemonModels.shared.clean
+    private let apps = LemonModels.shared.apps
+    private let optimize = LemonModels.shared.optimize
+    private let analyze = LemonModels.shared.analyze
+    private let doctor = LemonModels.shared.doctor
+    private let speed = LemonModels.shared.speed
 
     var body: some View {
         HStack(spacing: 0) {
@@ -45,6 +46,18 @@ struct RootView: View {
         default: nil
         }
     }
+}
+
+/// Modèles des écrans, communs aux fenêtres classique et Citron.
+@MainActor
+final class LemonModels {
+    static let shared = LemonModels()
+    let clean = CleanModel()
+    let apps = AppsModel()
+    let optimize = OptimizeModel()
+    let analyze = AnalyzeModel()
+    let doctor = DoctorModel()
+    let speed = SpeedTestModel()
 }
 
 struct SidebarBadge {

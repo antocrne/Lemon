@@ -60,7 +60,15 @@ struct MenuBarPanel: View {
                 Circle().fill(Agrume.juice).frame(width: 10, height: 10)
                 Text("Lemon").font(.display(.wordmark)).tracking(-0.5).foregroundStyle(Agrume.ink)
                 Spacer()
-                Button("Ouvrir") { open(.clean) }.buttonStyle(.agrume(.secondary, .mini))
+                Button("Ouvrir") {
+                    if settings.windowStyle == .citron {
+                        dismiss()
+                        CitronWindowController.shared.show()
+                    } else {
+                        open(.clean)
+                    }
+                }
+                .buttonStyle(.agrume(.secondary, .mini))
             }
 
             VStack(spacing: 10) {

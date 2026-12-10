@@ -36,11 +36,44 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
 final class Router {
     static let shared = Router()
     var section: AppSection = .clean
+
+    /// Action `openWindow` capturée dans une scène SwiftUI : celle de l'environnement
+    /// d'un `NSHostingView` autonome (fenêtre Citron) n'a aucun effet.
+    @ObservationIgnored var openWindowAction: OpenWindowAction?
+
+    /// Affiche la fenêtre classique sur l'écran demandé, qu'elle soit masquée ou fermée.
+    func showMain(_ section: AppSection) {
+        self.section = section
+        if let openWindowAction {
+            openWindowAction(id: "main")
+        } else {
+            NSApp.windows.first { $0.identifier?.rawValue.hasPrefix("main") == true }?.makeKeyAndOrderFront(nil)
+        }
+        NSApp.activate(ignoringOtherApps: true)
+    }
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        Task { @MainActor in SystemMonitor.shared.start() }
+        MainActor.assumeIsolated {
+            SystemMonitor.shared.start()
+            DockIcon.apply(LemonSettings.shared.dockIcon)
+            if LemonSettings.shared.windowStyle == .citron {
+                // La scène SwiftUI ouvre sa fenêtre au lancement : on la remplace par le citron.
+                DispatchQueue.main.async {
+                    CitronWindowController.closeClassicWindows()
+                    CitronWindowController.shared.show()
+                }
+            }
+        }
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        MainActor.assumeIsolated {
+            guard LemonSettings.shared.windowStyle == .citron, !flag else { return true }
+            CitronWindowController.shared.show()
+            return false
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -70,6 +103,7 @@ struct LemonApp: App {
     var body: some Scene {
         Window("Lemon", id: "main") {
             RootView()
+                .modifier(CaptureOpenWindow())
                 .environment(monitor)
                 .environment(settings)
                 .environment(router)
@@ -94,6 +128,7 @@ struct LemonApp: App {
                 .environment(router)
         } label: {
             MenuBarLabel()
+                .modifier(CaptureOpenWindow())
                 .environment(monitor)
                 .environment(settings)
         }
@@ -102,5 +137,14 @@ struct LemonApp: App {
         Settings {
             SettingsView().environment(settings)
         }
+    }
+}
+
+/// Mémorise l'action `openWindow` d'une scène pour les fenêtres AppKit (Citron).
+private struct CaptureOpenWindow: ViewModifier {
+    @Environment(\.openWindow) private var openWindow
+
+    func body(content: Content) -> some View {
+        content.onAppear { Router.shared.openWindowAction = openWindow }
     }
 }

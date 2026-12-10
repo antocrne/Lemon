@@ -19,6 +19,16 @@ final class LemonSettings {
     var menuBarShowsTemperature: Bool {
         didSet { defaults.set(menuBarShowsTemperature, forKey: "menuBarShowsTemperature") }
     }
+    var dockIcon: DockIconStyle {
+        didSet {
+            defaults.set(dockIcon.rawValue, forKey: "dockIcon")
+            let style = dockIcon
+            MainActor.assumeIsolated { DockIcon.apply(style) }
+        }
+    }
+    var windowStyle: WindowStyle {
+        didSet { defaults.set(windowStyle.rawValue, forKey: "windowStyle") }
+    }
     var protectedPaths: [String] {
         didSet { defaults.set(protectedPaths, forKey: "protectedPaths") }
     }
@@ -54,6 +64,8 @@ final class LemonSettings {
         showMenuBar = defaults.object(forKey: "showMenuBar") as? Bool ?? true
         menuBarShowsCPU = defaults.object(forKey: "menuBarShowsCPU") as? Bool ?? true
         menuBarShowsTemperature = defaults.bool(forKey: "menuBarShowsTemperature")
+        dockIcon = DockIconStyle(rawValue: defaults.string(forKey: "dockIcon") ?? "") ?? .classic
+        windowStyle = WindowStyle(rawValue: defaults.string(forKey: "windowStyle") ?? "") ?? .classic
         protectedPaths = defaults.stringArray(forKey: "protectedPaths") ?? []
         cleanScreenSeconds = defaults.object(forKey: "cleanScreenSeconds") as? Int ?? 60
         totalCleaned = (defaults.object(forKey: "totalCleaned") as? NSNumber)?.int64Value ?? 0
@@ -69,5 +81,21 @@ final class LemonSettings {
 
     func unprotect(_ path: String) {
         protectedPaths.removeAll { $0 == path }
+    }
+}
+
+/// Forme de la fenêtre principale.
+enum WindowStyle: String, CaseIterable, Identifiable {
+    /// Fenêtre rectangulaire avec barre latérale.
+    case classic
+    /// Fenêtre ronde en forme de tranche de citron : un quartier par écran.
+    case citron
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .classic: "Classique"
+        case .citron: "Citron"
+        }
     }
 }
