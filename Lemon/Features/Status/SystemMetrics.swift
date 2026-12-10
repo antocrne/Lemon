@@ -248,12 +248,23 @@ enum Probe {
 
     // MARK: Système
 
-    static func uptime() -> TimeInterval {
+    /// Date du dernier démarrage (`kern.boottime`, microsecondes comprises).
+    static func bootDate() -> Date? {
         var boot = timeval()
         var size = MemoryLayout<timeval>.size
         var mib: [Int32] = [CTL_KERN, KERN_BOOTTIME]
-        guard sysctl(&mib, 2, &boot, &size, nil, 0) == 0 else { return 0 }
-        return Date().timeIntervalSince1970 - TimeInterval(boot.tv_sec)
+        guard sysctl(&mib, 2, &boot, &size, nil, 0) == 0, boot.tv_sec > 0 else { return nil }
+        return Date(timeIntervalSince1970: TimeInterval(boot.tv_sec) + TimeInterval(boot.tv_usec) / 1_000_000)
+    }
+
+    /// Temps écoulé depuis le démarrage, veille comprise (horloge monotone, insensible aux changements d'heure).
+    static func uptime() -> TimeInterval {
+        TimeInterval(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1_000_000_000
+    }
+
+    /// Temps réellement passé éveillé depuis le démarrage : cette horloge s'arrête pendant la veille.
+    static func awakeTime() -> TimeInterval {
+        TimeInterval(clock_gettime_nsec_np(CLOCK_UPTIME_RAW)) / 1_000_000_000
     }
 
     static func loadAverage() -> [Double] {

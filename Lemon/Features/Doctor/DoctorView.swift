@@ -41,6 +41,8 @@ final class DoctorModel {
             let mem = Probe.memory()
             let battery = Probe.battery()
             let uptime = Probe.uptime()
+            let awake = Probe.awakeTime()
+            let boot = Probe.bootDate()
             let settings = LemonSettings.shared
 
             var issues: [DoctorIssue] = []
@@ -65,7 +67,7 @@ final class DoctorModel {
                 issues.append(DoctorIssue(text: "La Corbeille dépasse 5 Go (\(Fmt.bytes(trashSize))). Videz-la depuis Nettoyer.", level: .warn, section: .clean))
             }
             if uptime > 21 * 86_400 {
-                issues.append(DoctorIssue(text: "Allumé depuis \(Fmt.duration(uptime)). Un redémarrage libère souvent des processus bloqués.", level: .info))
+                issues.append(DoctorIssue(text: "Pas de redémarrage depuis \(Fmt.duration(uptime)). Un redémarrage libère souvent des processus bloqués.", level: .info))
             }
             let sipOn = sipR.out.contains("enabled")
             let fvOn = fvR.out.contains("On")
@@ -83,7 +85,8 @@ final class DoctorModel {
                         .compactMap { $0 }.joined(separator: " · ").ifEmpty("\(m.cores)")),
                     DoctorRow(label: "Mémoire", value: Fmt.memory(m.memory)),
                     DoctorRow(label: "Système", value: m.osVersion),
-                    DoctorRow(label: "Allumé depuis", value: Fmt.duration(uptime)),
+                    DoctorRow(label: "Démarré", value: boot.map { "\(Fmt.bootDate($0)) · il y a \(Fmt.duration(uptime))" } ?? "il y a \(Fmt.duration(uptime))"),
+                    DoctorRow(label: "Temps éveillé", value: "\(Fmt.duration(awake)) hors veille"),
                     DoctorRow(label: "Disque", value: "\(Fmt.bytes(disk.available)) libres sur \(Fmt.bytes(disk.total))",
                               level: disk.usedFraction > 0.9 ? .bad : (disk.usedFraction > 0.8 ? .warn : .ok)),
                     DoctorRow(label: "Pression mémoire", value: mem.pressureLabel, level: mem.pressureLevel >= 2 ? .warn : .ok),

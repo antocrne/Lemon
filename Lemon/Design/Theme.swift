@@ -56,9 +56,19 @@ enum Fmt {
     static func duration(_ seconds: TimeInterval) -> String {
         let s = Int(seconds)
         let d = s / 86_400, h = (s % 86_400) / 3600, m = (s % 3600) / 60
-        if d > 0 { return "\(d) j \(h) h" }
+        if d > 0 { return h > 0 ? "\(d) j \(h) h" : "\(d) j \(m) min" }
         if h > 0 { return "\(h) h \(m) min" }
         return "\(m) min"
+    }
+
+    /// « aujourd'hui à 9:14 », « hier à 15:54 », « 2 déc. à 8:03 ».
+    static func bootDate(_ date: Date) -> String {
+        let cal = Calendar.current
+        let fr = Locale(identifier: "fr_FR")
+        let time = date.formatted(.dateTime.hour().minute().locale(fr))
+        if cal.isDateInToday(date) { return "aujourd'hui à \(time)" }
+        if cal.isDateInYesterday(date) { return "hier à \(time)" }
+        return "\(date.formatted(.dateTime.day().month(.abbreviated).locale(fr))) à \(time)"
     }
 
     static func plural(_ n: Int, _ singular: String, _ plural: String? = nil) -> String {
